@@ -1,0 +1,11 @@
+device AP510L
+if SWD
+speed 1000
+connect
+si 1
+speed 1000
+device AP510L
+connect
+loadfile "C:/Users/matthew.johnson/OneDrive - Ambiq Micro Inc/Projects/Coremerk Automation/bins/sleep/deepersleep_all.bin", 0x410000
+h
+q

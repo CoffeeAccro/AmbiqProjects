@@ -1,0 +1,80 @@
+# Folder with test binaries
+binaries_dir: "./bins"
+
+# Where results & logs go
+output_dir: "./results"
+
+# J-Link settings
+jlink:
+  # Absolute path optional; if omitted the script will try 'JLink.exe' or 'JLinkExe' from PATH
+  exe_path: "C:/Program Files/SEGGER/JLink_V852/JLink.exe"
+  device: "AP510L"        # Segger device name
+  interface: "SWD"          # SWD or JTAG
+  speed_khz: 1000
+  # If you have multiple emulators, set the USB serial number. Otherwise leave blank.
+  serial_number: ""         # e.g. "580011111"
+  load_address: "0x410000" # Flash base for your .bin (adjust for your MCU)
+
+# UART settings (optional; leave port empty to skip)
+uart:
+  port: "COM34"              # e.g. "COM7" on Windows or "/dev/ttyUSB0" on Linux
+  baudrate: 115200
+  timeout_s: 0.2
+
+# Joulescope capture
+joulescope:
+  # Capture duration after GO/reset (seconds). Keep under stream buffer if using contiguous capture.
+  duration_s: 15.0  # Increased duration for low-power mode measurements
+
+# Joulescope IO Reset Control
+joulescope_reset:
+  enabled: false             # Set to true to use Joulescope IO reset instead of manual button
+  io_pin: 0                  # GPO pin number to use for reset (0 or 1)
+  reset_duration_s: 0.1      # Duration to hold reset low in seconds
+
+# Optional: stop the run if flash fails
+abort_on_flash_fail: true
+
+# Timing controls for both CoreMark and low-power tests
+timing:
+  start_delay_s: 10.0        # wait after GO before sampling power (increased for low-power)
+  js_window_s: 5.0           # measurement window for power data collection
+  uart_end_timeout_s: 30.0   # safety cap; increase if needed
+  uart_start_timeout_s: 30.0 # Time to wait for start pattern
+
+# Behavior settings for both test types
+behavior:
+  require_uart_match: false  # do not proceed to next test until CM/MHz matches
+  on_uart_timeout: "continue"  # "abort" (stop suite) or "continue" (log fail, move on)
+  require_uart_start: false  # Whether to require UART start detection (disabled for low-power tests)
+
+# UART patterns for CoreMark tests
+uart_start_pattern: "Ambiq Micro Coremark running"
+uart_end_pattern: "CM/MHz\\s*=\\s*([0-9]+(?:\\.[0-9]+)?)\\.?"
+
+# UART patterns for low-power tests
+uart_start_patterns:
+  - "Deepersleep"
+  - "Deepsleep"
+  - "Deepersleep Example"
+  - "Deepsleep Example"
+  - "Low power mode"
+  - "Sleep mode" 
+  - "Deep sleep"
+  - "Power down"
+  - "Entering low power"
+  - "System entering sleep"
+  - "Example"
+  - "Starting"
+  - "Init"
+  - "Ready"
+  - "Running"
+  - "Mode"
+  - "Power"
+  - "Sleep"
+  - "Deep"
+  - "Ship"
+  - "Test"
+  - "Begin"
+  - "Enter"
+  - "Exit"

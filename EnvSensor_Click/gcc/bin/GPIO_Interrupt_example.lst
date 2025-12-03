@@ -1,0 +1,1277 @@
+
+bin/GPIO_Interrupt_example.axf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+0000c000 <g_am_pfnVectors>:
+    c000:	00 10 01 10 b9 c3 00 00 41 c4 00 00 39 c1 00 00     ........A...9...
+    c010:	45 c4 00 00 45 c4 00 00 45 c4 00 00 00 00 00 00     E...E...E.......
+	...
+    c02c:	49 c4 00 00 49 c4 00 00 00 00 00 00 49 c4 00 00     I...I.......I...
+    c03c:	49 c4 00 00 49 c4 00 00 49 c4 00 00 49 c4 00 00     I...I...I...I...
+    c04c:	49 c4 00 00 49 c4 00 00 49 c4 00 00 49 c4 00 00     I...I...I...I...
+    c05c:	49 c4 00 00 49 c4 00 00 49 c4 00 00 49 c4 00 00     I...I...I...I...
+    c06c:	49 c4 00 00 49 c4 00 00 e1 c2 00 00 49 c4 00 00     I...I.......I...
+    c07c:	49 c4 00 00 49 c4 00 00 49 c4 00 00 49 c4 00 00     I...I...I...I...
+    c08c:	49 c4 00 00 49 c4 00 00 49 c4 00 00 49 c4 00 00     I...I...I...I...
+    c09c:	49 c4 00 00 49 c4 00 00 49 c4 00 00 49 c4 00 00     I...I...I...I...
+    c0ac:	49 c4 00 00 49 c4 00 00 49 c4 00 00 49 c4 00 00     I...I...I...I...
+    c0bc:	49 c4 00 00 49 c4 00 00 49 c4 00 00                 I...I...I...
+
+0000c0c8 <__Patchable>:
+	...
+
+0000c100 <am_util_delay_ms>:
+// Delays for a desired amount of milliseconds.
+//
+//*****************************************************************************
+void
+am_util_delay_ms(uint32_t ui32MilliSeconds)
+{
+    c100:	b500      	push	{lr}
+    c102:	b089      	sub	sp, #36	@ 0x24
+    c104:	9001      	str	r0, [sp, #4]
+    am_hal_delay_us( ui32MilliSeconds * 1000);
+#else // AM_PART_APOLLO4_API || AM_PART_APOLLO5_API
+    uint32_t ui32Loops, ui32HFRC;
+#if AM_APOLLO3_CLKGEN
+    am_hal_clkgen_status_t sClkgenStatus;
+    am_hal_clkgen_status_get(&sClkgenStatus);
+    c106:	ab03      	add	r3, sp, #12
+    c108:	4618      	mov	r0, r3
+    c10a:	f000 f99f 	bl	c44c <am_hal_clkgen_status_get>
+    ui32HFRC = sClkgenStatus.ui32SysclkFreq;
+    c10e:	9b03      	ldr	r3, [sp, #12]
+    c110:	9307      	str	r3, [sp, #28]
+#else // AM_APOLLO3_CLKGEN
+    ui32HFRC = am_hal_clkgen_sysclk_get();
+#endif // AM_APOLLO3_CLKGEN
+    ui32Loops = ui32MilliSeconds * (ui32HFRC / 3000);
+    c112:	9b07      	ldr	r3, [sp, #28]
+    c114:	4a07      	ldr	r2, [pc, #28]	@ (c134 <am_util_delay_ms+0x34>)
+    c116:	fba2 2303 	umull	r2, r3, r2, r3
+    c11a:	099a      	lsrs	r2, r3, #6
+    c11c:	9b01      	ldr	r3, [sp, #4]
+    c11e:	fb02 f303 	mul.w	r3, r2, r3
+    c122:	9306      	str	r3, [sp, #24]
+
+    //
+    // Call the BOOTROM cycle delay function
+    //
+    am_hal_flash_delay(ui32Loops);
+    c124:	9806      	ldr	r0, [sp, #24]
+    c126:	f000 f9af 	bl	c488 <am_hal_flash_delay>
+#endif // AM_PART_APOLLO4_API || AM_PART_APOLLO5_API
+}
+    c12a:	bf00      	nop
+    c12c:	b009      	add	sp, #36	@ 0x24
+    c12e:	f85d fb04 	ldr.w	pc, [sp], #4
+    c132:	bf00      	nop
+    c134:	057619f1 	.word	0x057619f1
+
+0000c138 <HardFault_Handler>:
+#else // GCC or ARM6
+uint32_t __attribute__((naked))
+#endif
+HardFault_Handler(void)
+{
+    __asm("    tst    lr, #4\n"                          // Check if we should use MSP or PSP
+    c138:	f01e 0f04 	tst.w	lr, #4
+    c13c:	bf0c      	ite	eq
+    c13e:	f3ef 8008 	mrseq	r0, MSP
+    c142:	f3ef 8009 	mrsne	r0, PSP
+          "    ite    eq\n"                              // Instrs executed when: eq,ne
+          "    mrseq  r0, msp\n"                         // t: bit2=0 indicating MSP stack
+          "    mrsne  r0, psp\n");                       // e: bit2=1 indicating PSP stack
+#if !defined(AM_HF_NO_LOCAL_STACK)
+    __asm("    ldr    r1, =gFaultStack\n");              // get address of the base of the temp_stack
+    c146:	4905      	ldr	r1, [pc, #20]	@ (c15c <HardFault_Handler+0x24>)
+#if defined(AM_PART_APOLLO5A) || defined(AM_PART_APOLLO5B)
+    __asm("    MSR msplim, r1\n");                       // for Apollo5 (M55) set MSP stack limit register
+#endif
+    __asm("    add    r1, r1, #512\n"                    // address of the top of the stack.
+    c148:	f501 7100 	add.w	r1, r1, #512	@ 0x200
+    c14c:	f021 0103 	bic.w	r1, r1, #3
+    c150:	468d      	mov	sp, r1
+          "    bic    r1, #3\n"                          // make sure the new stack is 8-byte aligned
+          "    mov    sp, r1\n");                        // move the new stack address to the SP
+#endif  // !defined(AM_HF_NO_LOCAL_STACK)
+    __asm("    b      am_util_faultisr_collect_data\n"); // no return - simple branch to get fault info
+    c152:	f000 b811 	b.w	c178 <am_util_faultisr_collect_data>
+}
+    c156:	bf00      	nop
+    c158:	4618      	mov	r0, r3
+    c15a:	0000      	.short	0x0000
+    c15c:	10011000 	.word	0x10011000
+
+0000c160 <am_getStackedReg>:
+// To get R0 from the stack, call getStackedReg(0), r1 is getStackedReg(1)...
+//
+//*****************************************************************************
+uint32_t
+am_getStackedReg(uint32_t regnum, uint32_t *u32SP)
+{
+    c160:	b082      	sub	sp, #8
+    c162:	9001      	str	r0, [sp, #4]
+    c164:	9100      	str	r1, [sp, #0]
+    return (u32SP[regnum]);
+    c166:	9b01      	ldr	r3, [sp, #4]
+    c168:	009b      	lsls	r3, r3, #2
+    c16a:	9a00      	ldr	r2, [sp, #0]
+    c16c:	4413      	add	r3, r2
+    c16e:	681b      	ldr	r3, [r3, #0]
+}
+    c170:	4618      	mov	r0, r3
+    c172:	b002      	add	sp, #8
+    c174:	4770      	bx	lr
+	...
+
+0000c178 <am_util_faultisr_collect_data>:
+// HardFault_Handler() was called.
+//
+//*****************************************************************************
+void
+am_util_faultisr_collect_data(uint32_t *u32IsrSP)
+{
+    c178:	b500      	push	{lr}
+    c17a:	b097      	sub	sp, #92	@ 0x5c
+    c17c:	9001      	str	r0, [sp, #4]
+    volatile am_fault_t sFaultData;
+
+#if defined(AM_PART_APOLLO4_API)
+    am_hal_fault_status_t  sHalFaultData = {0};
+#elif defined(AM_PART_APOLLO3) || defined(AM_PART_APOLLO3P) || defined(AM_PART_APOLLO2) || defined(AM_PART_APOLLO)
+    am_hal_mcuctrl_fault_t sHalFaultData = {0};
+    c17e:	ab03      	add	r3, sp, #12
+    c180:	2200      	movs	r2, #0
+    c182:	601a      	str	r2, [r3, #0]
+    c184:	605a      	str	r2, [r3, #4]
+    c186:	609a      	str	r2, [r3, #8]
+    c188:	60da      	str	r2, [r3, #12]
+    c18a:	611a      	str	r2, [r3, #16]
+    c18c:	615a      	str	r2, [r3, #20]
+#endif
+
+    uint32_t u32Mask = 0;
+    c18e:	2300      	movs	r3, #0
+    c190:	9315      	str	r3, [sp, #84]	@ 0x54
+    // u32Mask is used for 2 things: 1) in the print loop, 2) as a spot to set
+    // a breakpoint at the end of the routine.  If the printing is not used,
+    // we'll get a compiler warning; so to avoid that warning, we'll use it
+    // in a dummy assignment here.
+    //
+    sFaultData.u32CFSR = u32Mask;       // Avoid compiler warning
+    c192:	9b15      	ldr	r3, [sp, #84]	@ 0x54
+    c194:	9313      	str	r3, [sp, #76]	@ 0x4c
+    sFaultData.u32CFSR = AM_REGVAL(AM_REG_SYSCTRL_CFSR_O);
+    c196:	4b31      	ldr	r3, [pc, #196]	@ (c25c <am_util_faultisr_collect_data+0xe4>)
+    c198:	681b      	ldr	r3, [r3, #0]
+    c19a:	9313      	str	r3, [sp, #76]	@ 0x4c
+    sFaultData.u8MMSR  = (sFaultData.u32CFSR >> 0)  & 0xff;
+    c19c:	9b13      	ldr	r3, [sp, #76]	@ 0x4c
+    c19e:	b2db      	uxtb	r3, r3
+    c1a0:	f88d 3050 	strb.w	r3, [sp, #80]	@ 0x50
+    sFaultData.u8BFSR  = (sFaultData.u32CFSR >> 8)  & 0xff;
+    c1a4:	9b13      	ldr	r3, [sp, #76]	@ 0x4c
+    c1a6:	0a1b      	lsrs	r3, r3, #8
+    c1a8:	b2db      	uxtb	r3, r3
+    c1aa:	f88d 3051 	strb.w	r3, [sp, #81]	@ 0x51
+    sFaultData.u16UFSR = (sFaultData.u32CFSR >> 16) & 0xffff;
+    c1ae:	9b13      	ldr	r3, [sp, #76]	@ 0x4c
+    c1b0:	0c1b      	lsrs	r3, r3, #16
+    c1b2:	b29b      	uxth	r3, r3
+    c1b4:	f8ad 3052 	strh.w	r3, [sp, #82]	@ 0x52
+
+    //
+    // The address of the location that caused the fault.  e.g. if accessing an
+    // invalid data location caused the fault, that address will appear here.
+    //
+    sFaultData.u32BFAR = AM_REGVAL(AM_REG_SYSCTRL_BFAR_O);
+    c1b8:	4b29      	ldr	r3, [pc, #164]	@ (c260 <am_util_faultisr_collect_data+0xe8>)
+    c1ba:	681b      	ldr	r3, [r3, #0]
+    c1bc:	9312      	str	r3, [sp, #72]	@ 0x48
+
+    // make sure that the SP points to a valid address (so that accessing the stack frame doesn't cause another fault).
+    if (am_valid_sp(u32IsrSP))
+    c1be:	9801      	ldr	r0, [sp, #4]
+    c1c0:	f000 f850 	bl	c264 <am_valid_sp>
+    c1c4:	4603      	mov	r3, r0
+    c1c6:	2b00      	cmp	r3, #0
+    c1c8:	d03f      	beq.n	c24a <am_util_faultisr_collect_data+0xd2>
+    {
+        //
+        // The address of the instruction that caused the fault is the stacked PC
+        // if BFSR bit1 is set.
+        //
+        sFaultData.u32FaultAddr = (sFaultData.u8BFSR & 0x02) ? am_getStackedReg(6, u32IsrSP) : 0xffffffff;
+    c1ca:	f89d 3051 	ldrb.w	r3, [sp, #81]	@ 0x51
+    c1ce:	b2db      	uxtb	r3, r3
+    c1d0:	f003 0302 	and.w	r3, r3, #2
+    c1d4:	2b00      	cmp	r3, #0
+    c1d6:	d005      	beq.n	c1e4 <am_util_faultisr_collect_data+0x6c>
+    c1d8:	9901      	ldr	r1, [sp, #4]
+    c1da:	2006      	movs	r0, #6
+    c1dc:	f7ff ffc0 	bl	c160 <am_getStackedReg>
+    c1e0:	4603      	mov	r3, r0
+    c1e2:	e001      	b.n	c1e8 <am_util_faultisr_collect_data+0x70>
+    c1e4:	f04f 33ff 	mov.w	r3, #4294967295
+    c1e8:	9311      	str	r3, [sp, #68]	@ 0x44
+
+        //
+        // Get the stacked registers.
+        // Note - the address of the instruction that caused the fault is u32PC.
+        //
+        sFaultData.u32R0  = am_getStackedReg(0, u32IsrSP);
+    c1ea:	9901      	ldr	r1, [sp, #4]
+    c1ec:	2000      	movs	r0, #0
+    c1ee:	f7ff ffb7 	bl	c160 <am_getStackedReg>
+    c1f2:	4603      	mov	r3, r0
+    c1f4:	9309      	str	r3, [sp, #36]	@ 0x24
+        sFaultData.u32R1  = am_getStackedReg(1, u32IsrSP);
+    c1f6:	9901      	ldr	r1, [sp, #4]
+    c1f8:	2001      	movs	r0, #1
+    c1fa:	f7ff ffb1 	bl	c160 <am_getStackedReg>
+    c1fe:	4603      	mov	r3, r0
+    c200:	930a      	str	r3, [sp, #40]	@ 0x28
+        sFaultData.u32R2  = am_getStackedReg(2, u32IsrSP);
+    c202:	9901      	ldr	r1, [sp, #4]
+    c204:	2002      	movs	r0, #2
+    c206:	f7ff ffab 	bl	c160 <am_getStackedReg>
+    c20a:	4603      	mov	r3, r0
+    c20c:	930b      	str	r3, [sp, #44]	@ 0x2c
+        sFaultData.u32R3  = am_getStackedReg(3, u32IsrSP);
+    c20e:	9901      	ldr	r1, [sp, #4]
+    c210:	2003      	movs	r0, #3
+    c212:	f7ff ffa5 	bl	c160 <am_getStackedReg>
+    c216:	4603      	mov	r3, r0
+    c218:	930c      	str	r3, [sp, #48]	@ 0x30
+        sFaultData.u32R12 = am_getStackedReg(4, u32IsrSP);
+    c21a:	9901      	ldr	r1, [sp, #4]
+    c21c:	2004      	movs	r0, #4
+    c21e:	f7ff ff9f 	bl	c160 <am_getStackedReg>
+    c222:	4603      	mov	r3, r0
+    c224:	930d      	str	r3, [sp, #52]	@ 0x34
+        sFaultData.u32LR  = am_getStackedReg(5, u32IsrSP);
+    c226:	9901      	ldr	r1, [sp, #4]
+    c228:	2005      	movs	r0, #5
+    c22a:	f7ff ff99 	bl	c160 <am_getStackedReg>
+    c22e:	4603      	mov	r3, r0
+    c230:	930e      	str	r3, [sp, #56]	@ 0x38
+        sFaultData.u32PC  = am_getStackedReg(6, u32IsrSP);
+    c232:	9901      	ldr	r1, [sp, #4]
+    c234:	2006      	movs	r0, #6
+    c236:	f7ff ff93 	bl	c160 <am_getStackedReg>
+    c23a:	4603      	mov	r3, r0
+    c23c:	930f      	str	r3, [sp, #60]	@ 0x3c
+        sFaultData.u32PSR = am_getStackedReg(7, u32IsrSP);
+    c23e:	9901      	ldr	r1, [sp, #4]
+    c240:	2007      	movs	r0, #7
+    c242:	f7ff ff8d 	bl	c160 <am_getStackedReg>
+    c246:	4603      	mov	r3, r0
+    c248:	9310      	str	r3, [sp, #64]	@ 0x40
+    //
+
+#if defined(AM_PART_APOLLO4_API)
+    am_hal_fault_status_get(&sHalFaultData);
+#elif defined(AM_PART_APOLLO3) || defined(AM_PART_APOLLO3P)
+    am_hal_mcuctrl_info_get(AM_HAL_MCUCTRL_INFO_FAULT_STATUS, &sHalFaultData);
+    c24a:	ab03      	add	r3, sp, #12
+    c24c:	4619      	mov	r1, r3
+    c24e:	2002      	movs	r0, #2
+    c250:	f000 fb18 	bl	c884 <am_hal_mcuctrl_info_get>
+    // We need to spin here inside the function so that we have access to
+    // local data, i.e. sFaultData.
+    //
+#endif  // AM_UTIL_FAULTISR_PRINT
+
+    u32Mask = 0;
+    c254:	2300      	movs	r3, #0
+    c256:	9315      	str	r3, [sp, #84]	@ 0x54
+
+    while (1)  {  };   // spin forever
+    c258:	bf00      	nop
+    c25a:	e7fd      	b.n	c258 <am_util_faultisr_collect_data+0xe0>
+    c25c:	e000ed28 	.word	0xe000ed28
+    c260:	e000ed38 	.word	0xe000ed38
+
+0000c264 <am_valid_sp>:
+// use when the hardfault occured.
+//
+//*****************************************************************************
+bool
+am_valid_sp(uint32_t *u32IsrSP)
+{
+    c264:	b082      	sub	sp, #8
+    c266:	9001      	str	r0, [sp, #4]
+    // test for valid ranges
+    if ( ((uint32_t) u32IsrSP >= AM_SP_LOW) && ((uint32_t) u32IsrSP < AM_SP_HIGH) )
+    c268:	9b01      	ldr	r3, [sp, #4]
+    c26a:	f1b3 5f80 	cmp.w	r3, #268435456	@ 0x10000000
+    c26e:	d305      	bcc.n	c27c <am_valid_sp+0x18>
+    c270:	9b01      	ldr	r3, [sp, #4]
+    c272:	4a04      	ldr	r2, [pc, #16]	@ (c284 <am_valid_sp+0x20>)
+    c274:	4293      	cmp	r3, r2
+    c276:	d801      	bhi.n	c27c <am_valid_sp+0x18>
+    {
+        return true;
+    c278:	2301      	movs	r3, #1
+    c27a:	e000      	b.n	c27e <am_valid_sp+0x1a>
+    if ( ((uint32_t) u32IsrSP >= AM_SP_LOW2) && ((uint32_t) u32IsrSP < AM_SP_HIGH2) )
+    {
+        return true;
+    }
+#endif
+    return false;  // not in any valid range
+    c27c:	2300      	movs	r3, #0
+}
+    c27e:	4618      	mov	r0, r3
+    c280:	b002      	add	sp, #8
+    c282:	4770      	bx	lr
+    c284:	100bffff 	.word	0x100bffff
+
+0000c288 <__NVIC_EnableIRQ>:
+  \details Enables a device specific interrupt in the NVIC interrupt controller.
+  \param [in]      IRQn  Device specific interrupt number.
+  \note    IRQn must not be negative.
+ */
+__STATIC_INLINE void __NVIC_EnableIRQ(IRQn_Type IRQn)
+{
+    c288:	b082      	sub	sp, #8
+    c28a:	4603      	mov	r3, r0
+    c28c:	f88d 3007 	strb.w	r3, [sp, #7]
+  if ((int32_t)(IRQn) >= 0)
+    c290:	f99d 3007 	ldrsb.w	r3, [sp, #7]
+    c294:	2b00      	cmp	r3, #0
+    c296:	db0c      	blt.n	c2b2 <__NVIC_EnableIRQ+0x2a>
+  {
+    __COMPILER_BARRIER();
+    NVIC->ISER[(((uint32_t)IRQn) >> 5UL)] = (uint32_t)(1UL << (((uint32_t)IRQn) & 0x1FUL));
+    c298:	f89d 3007 	ldrb.w	r3, [sp, #7]
+    c29c:	f003 021f 	and.w	r2, r3, #31
+    c2a0:	4905      	ldr	r1, [pc, #20]	@ (c2b8 <__NVIC_EnableIRQ+0x30>)
+    c2a2:	f99d 3007 	ldrsb.w	r3, [sp, #7]
+    c2a6:	095b      	lsrs	r3, r3, #5
+    c2a8:	2001      	movs	r0, #1
+    c2aa:	fa00 f202 	lsl.w	r2, r0, r2
+    c2ae:	f841 2023 	str.w	r2, [r1, r3, lsl #2]
+    __COMPILER_BARRIER();
+  }
+}
+    c2b2:	bf00      	nop
+    c2b4:	b002      	add	sp, #8
+    c2b6:	4770      	bx	lr
+    c2b8:	e000e100 	.word	0xe000e100
+
+0000c2bc <AM_HAL_GPIO_MASKBIT>:
+// Since the ptr is required as a return value, a macro does not work.
+// Therefore an inline function is used.
+//
+static inline am_hal_gpio_mask_t*
+AM_HAL_GPIO_MASKBIT(am_hal_gpio_mask_t*psMaskNm, uint32_t n)
+{
+    c2bc:	b082      	sub	sp, #8
+    c2be:	9001      	str	r0, [sp, #4]
+    c2c0:	9100      	str	r1, [sp, #0]
+    psMaskNm->U.Msk[n / 32] = (1 << (n % 32));
+    c2c2:	9b00      	ldr	r3, [sp, #0]
+    c2c4:	f003 031f 	and.w	r3, r3, #31
+    c2c8:	2201      	movs	r2, #1
+    c2ca:	fa02 f103 	lsl.w	r1, r2, r3
+    c2ce:	9b00      	ldr	r3, [sp, #0]
+    c2d0:	095a      	lsrs	r2, r3, #5
+    c2d2:	9b01      	ldr	r3, [sp, #4]
+    c2d4:	f843 1022 	str.w	r1, [r3, r2, lsl #2]
+    return psMaskNm;
+    c2d8:	9b01      	ldr	r3, [sp, #4]
+}
+    c2da:	4618      	mov	r0, r3
+    c2dc:	b002      	add	sp, #8
+    c2de:	4770      	bx	lr
+
+0000c2e0 <am_gpio_isr>:
+
+am_hal_gpio_mask_t Wrka;
+
+// GPIO Interrupt Service Routine
+void am_gpio_isr(void)
+{
+    c2e0:	b500      	push	{lr}
+    c2e2:	b085      	sub	sp, #20
+
+
+    //
+    // Delay for debounce.
+    //
+    am_util_delay_ms(200);
+    c2e4:	20c8      	movs	r0, #200	@ 0xc8
+    c2e6:	f7ff ff0b 	bl	c100 <am_util_delay_ms>
+
+    //
+    // Clear the GPIO Interrupt (write to clear).
+    //
+    AM_HAL_GPIO_MASKCREATE(GpioIntMask);
+    c2ea:	466b      	mov	r3, sp
+    c2ec:	9303      	str	r3, [sp, #12]
+    c2ee:	2300      	movs	r3, #0
+    c2f0:	9302      	str	r3, [sp, #8]
+    c2f2:	9301      	str	r3, [sp, #4]
+    c2f4:	9300      	str	r3, [sp, #0]
+    am_hal_gpio_interrupt_clear(AM_HAL_GPIO_MASKBIT(pGpioIntMask, AM_BSP_GPIO_BUTTON0));
+    c2f6:	2110      	movs	r1, #16
+    c2f8:	9803      	ldr	r0, [sp, #12]
+    c2fa:	f7ff ffdf 	bl	c2bc <AM_HAL_GPIO_MASKBIT>
+    c2fe:	4603      	mov	r3, r0
+    c300:	4618      	mov	r0, r3
+    c302:	f000 fa77 	bl	c7f4 <am_hal_gpio_interrupt_clear>
+
+    if (AM_HAL_GPIO_MASKBIT(pGpioIntMask, AM_BSP_GPIO_BUTTON0))
+    c306:	2110      	movs	r1, #16
+    c308:	9803      	ldr	r0, [sp, #12]
+    c30a:	f7ff ffd7 	bl	c2bc <AM_HAL_GPIO_MASKBIT>
+    c30e:	4603      	mov	r3, r0
+    c310:	2b00      	cmp	r3, #0
+    c312:	d003      	beq.n	c31c <am_gpio_isr+0x3c>
+    { 
+            am_hal_gpio_state_write(LED_PIN, AM_HAL_GPIO_OUTPUT_TOGGLE);
+    c314:	2102      	movs	r1, #2
+    c316:	200a      	movs	r0, #10
+    c318:	f000 fa00 	bl	c71c <am_hal_gpio_state_write>
+    }
+
+}
+    c31c:	bf00      	nop
+    c31e:	b005      	add	sp, #20
+    c320:	f85d fb04 	ldr.w	pc, [sp], #4
+
+0000c324 <main>:
+
+int main(void)
+{
+    c324:	b500      	push	{lr}
+    c326:	b085      	sub	sp, #20
+    // Disable global interrupts during initialization
+    am_hal_interrupt_master_disable();
+    c328:	f000 faa4 	bl	c874 <am_hal_interrupt_master_disable>
+
+    // Configure LED pin as output
+    am_hal_gpio_pinconfig(LED_PIN, g_AM_HAL_GPIO_OUTPUT);
+    c32c:	4b1f      	ldr	r3, [pc, #124]	@ (c3ac <main+0x88>)
+    c32e:	6819      	ldr	r1, [r3, #0]
+    c330:	200a      	movs	r0, #10
+    c332:	f000 f8b9 	bl	c4a8 <am_hal_gpio_pinconfig>
+    am_hal_gpio_state_write(LED_PIN, AM_HAL_GPIO_OUTPUT_CLEAR);
+    c336:	2100      	movs	r1, #0
+    c338:	200a      	movs	r0, #10
+    c33a:	f000 f9ef 	bl	c71c <am_hal_gpio_state_write>
+    am_hal_gpio_pinconfig(AM_BSP_GPIO_LED1, g_AM_HAL_GPIO_OUTPUT);
+    c33e:	4b1b      	ldr	r3, [pc, #108]	@ (c3ac <main+0x88>)
+    c340:	6819      	ldr	r1, [r3, #0]
+    c342:	201e      	movs	r0, #30
+    c344:	f000 f8b0 	bl	c4a8 <am_hal_gpio_pinconfig>
+    am_hal_gpio_state_write(AM_BSP_GPIO_LED1, AM_HAL_GPIO_OUTPUT_CLEAR);
+    c348:	2100      	movs	r1, #0
+    c34a:	201e      	movs	r0, #30
+    c34c:	f000 f9e6 	bl	c71c <am_hal_gpio_state_write>
+
+    // Configure button pin as input with internal pull-up
+    am_hal_gpio_pinconfig(BUTTON_PIN, g_AM_HAL_GPIO_INPUT_PULLUP);
+    c350:	4b17      	ldr	r3, [pc, #92]	@ (c3b0 <main+0x8c>)
+    c352:	6819      	ldr	r1, [r3, #0]
+    c354:	2010      	movs	r0, #16
+    c356:	f000 f8a7 	bl	c4a8 <am_hal_gpio_pinconfig>
+
+    // Register the GPIO interrupt handler for the button pin
+    am_hal_gpio_interrupt_register(BUTTON_PIN, am_gpio_isr);
+    c35a:	4916      	ldr	r1, [pc, #88]	@ (c3b4 <main+0x90>)
+    c35c:	2010      	movs	r0, #16
+    c35e:	f000 fa75 	bl	c84c <am_hal_gpio_interrupt_register>
+    // am_hal_gpio_interrupt_enable(&Wrka);     // enable GPIO interrupt
+
+    //
+    // Clear the GPIO Interrupt (write to clear).
+    //
+    AM_HAL_GPIO_MASKCREATE(GpioIntMask);
+    c362:	466b      	mov	r3, sp
+    c364:	9303      	str	r3, [sp, #12]
+    c366:	2300      	movs	r3, #0
+    c368:	9302      	str	r3, [sp, #8]
+    c36a:	9301      	str	r3, [sp, #4]
+    c36c:	9300      	str	r3, [sp, #0]
+    am_hal_gpio_interrupt_clear(AM_HAL_GPIO_MASKBIT(pGpioIntMask, AM_BSP_GPIO_BUTTON0));
+    c36e:	2110      	movs	r1, #16
+    c370:	9803      	ldr	r0, [sp, #12]
+    c372:	f7ff ffa3 	bl	c2bc <AM_HAL_GPIO_MASKBIT>
+    c376:	4603      	mov	r3, r0
+    c378:	4618      	mov	r0, r3
+    c37a:	f000 fa3b 	bl	c7f4 <am_hal_gpio_interrupt_clear>
+
+    //
+    // Enable the GPIO/button interrupt.
+    //
+    am_hal_gpio_interrupt_enable(AM_HAL_GPIO_MASKBIT(pGpioIntMask, AM_BSP_GPIO_BUTTON0));
+    c37e:	2110      	movs	r1, #16
+    c380:	9803      	ldr	r0, [sp, #12]
+    c382:	f7ff ff9b 	bl	c2bc <AM_HAL_GPIO_MASKBIT>
+    c386:	4603      	mov	r3, r0
+    c388:	4618      	mov	r0, r3
+    c38a:	f000 fa0b 	bl	c7a4 <am_hal_gpio_interrupt_enable>
+
+
+    // Enable GPIO interrupt in the NVIC
+    NVIC_EnableIRQ(GPIO_IRQn);
+    c38e:	200d      	movs	r0, #13
+    c390:	f7ff ff7a 	bl	c288 <__NVIC_EnableIRQ>
+    
+    // Enable global interrupts
+    am_hal_interrupt_master_enable();
+    c394:	f000 fa6a 	bl	c86c <am_hal_interrupt_master_enable>
+
+    // Main loop: enter deep sleep until interrupt
+    while (1)
+    {
+        am_hal_gpio_state_write(AM_BSP_GPIO_LED1, AM_HAL_GPIO_OUTPUT_TOGGLE);
+    c398:	2102      	movs	r1, #2
+    c39a:	201e      	movs	r0, #30
+    c39c:	f000 f9be 	bl	c71c <am_hal_gpio_state_write>
+
+        am_util_delay_ms(100);
+    c3a0:	2064      	movs	r0, #100	@ 0x64
+    c3a2:	f7ff fead 	bl	c100 <am_util_delay_ms>
+        am_hal_gpio_state_write(AM_BSP_GPIO_LED1, AM_HAL_GPIO_OUTPUT_TOGGLE);
+    c3a6:	bf00      	nop
+    c3a8:	e7f6      	b.n	c398 <main+0x74>
+    c3aa:	bf00      	nop
+    c3ac:	0000cbc0 	.word	0x0000cbc0
+    c3b0:	0000cbc4 	.word	0x0000cbc4
+    c3b4:	0000c2e1 	.word	0x0000c2e1
+
+0000c3b8 <Reset_Handler>:
+Reset_Handler(void)
+{
+    //
+    // Set the vector table pointer.
+    //
+    __asm("    ldr    r0, =0xE000ED08\n"
+    c3b8:	4816      	ldr	r0, [pc, #88]	@ (c414 <zero_loop+0x14>)
+    c3ba:	4917      	ldr	r1, [pc, #92]	@ (c418 <zero_loop+0x18>)
+    c3bc:	6001      	str	r1, [r0, #0]
+          "    str    r1, [r0]");
+
+    //
+    // Set the stack pointer.
+    //
+    __asm("    ldr    sp, [r1]");
+    c3be:	f8d1 d000 	ldr.w	sp, [r1]
+
+#ifndef NOFPU
+    //
+    // Enable the FPU.
+    //
+    __asm("ldr  r0, =0xE000ED88\n"
+    c3c2:	4816      	ldr	r0, [pc, #88]	@ (c41c <zero_loop+0x1c>)
+    c3c4:	6801      	ldr	r1, [r0, #0]
+    c3c6:	f441 0170 	orr.w	r1, r1, #15728640	@ 0xf00000
+    c3ca:	6001      	str	r1, [r0, #0]
+    c3cc:	f3bf 8f4f 	dsb	sy
+    c3d0:	f3bf 8f6f 	isb	sy
+          "isb\n");
+#endif
+    //
+    // Copy the data segment initializers from flash to SRAM.
+    //
+    __asm("    ldr     r0, =_init_data\n"
+    c3d4:	4812      	ldr	r0, [pc, #72]	@ (c420 <zero_loop+0x20>)
+    c3d6:	4913      	ldr	r1, [pc, #76]	@ (c424 <zero_loop+0x24>)
+    c3d8:	4a13      	ldr	r2, [pc, #76]	@ (c428 <zero_loop+0x28>)
+
+0000c3da <copy_loop>:
+    c3da:	f850 3b04 	ldr.w	r3, [r0], #4
+    c3de:	f841 3b04 	str.w	r3, [r1], #4
+    c3e2:	4291      	cmp	r1, r2
+    c3e4:	dbf9      	blt.n	c3da <copy_loop>
+          "        blt     copy_loop\n");
+
+    //
+    // Copy the TCM segment initializers from flash to TCM.
+    //
+    __asm("    ldr     r0, =_init_tcm\n"
+    c3e6:	4811      	ldr	r0, [pc, #68]	@ (c42c <zero_loop+0x2c>)
+    c3e8:	4911      	ldr	r1, [pc, #68]	@ (c430 <zero_loop+0x30>)
+    c3ea:	4a12      	ldr	r2, [pc, #72]	@ (c434 <zero_loop+0x34>)
+
+0000c3ec <copy_tcm>:
+    c3ec:	f850 3b04 	ldr.w	r3, [r0], #4
+    c3f0:	f841 3b04 	str.w	r3, [r1], #4
+    c3f4:	4291      	cmp	r1, r2
+    c3f6:	dbf9      	blt.n	c3ec <copy_tcm>
+          "        cmp     r1, r2\n"
+          "        blt     copy_tcm\n");
+    //
+    // Zero fill the bss segment.
+    //
+    __asm("    ldr     r0, =_sbss\n"
+    c3f8:	480f      	ldr	r0, [pc, #60]	@ (c438 <zero_loop+0x38>)
+    c3fa:	4910      	ldr	r1, [pc, #64]	@ (c43c <zero_loop+0x3c>)
+    c3fc:	f04f 0200 	mov.w	r2, #0
+
+0000c400 <zero_loop>:
+    c400:	4288      	cmp	r0, r1
+    c402:	bfb8      	it	lt
+    c404:	f840 2b04 	strlt.w	r2, [r0], #4
+    c408:	dbfa      	blt.n	c400 <zero_loop>
+          "        blt     zero_loop");
+
+    //
+    // Call the application's entry point.
+    //
+    main();
+    c40a:	f7ff ff8b 	bl	c324 <main>
+
+    //
+    // If main returns then execute a break point instruction
+    //
+    __asm("    bkpt     ");
+    c40e:	be00      	bkpt	0x0000
+}
+    c410:	bf00      	nop
+    c412:	0000      	.short	0x0000
+    c414:	e000ed08 	.word	0xe000ed08
+    c418:	0000c000 	.word	0x0000c000
+    c41c:	e000ed88 	.word	0xe000ed88
+    c420:	0000cc48 	.word	0x0000cc48
+    c424:	10011000 	.word	0x10011000
+    c428:	10011000 	.word	0x10011000
+    c42c:	0000cc48 	.word	0x0000cc48
+    c430:	10000000 	.word	0x10000000
+    c434:	10000000 	.word	0x10000000
+    c438:	10011000 	.word	0x10011000
+    c43c:	10011328 	.word	0x10011328
+
+0000c440 <NMI_Handler>:
+NMI_Handler(void)
+{
+    //
+    // Go into an infinite loop.
+    //
+    while(1)
+    c440:	bf00      	nop
+    c442:	e7fd      	b.n	c440 <NMI_Handler>
+
+0000c444 <BusFault_Handler>:
+HardFault_Handler(void)
+{
+    //
+    // Go into an infinite loop.
+    //
+    while(1)
+    c444:	bf00      	nop
+    c446:	e7fd      	b.n	c444 <BusFault_Handler>
+
+0000c448 <DebugMon_Handler>:
+am_default_isr(void)
+{
+    //
+    // Go into an infinite loop.
+    //
+    while(1)
+    c448:	bf00      	nop
+    c44a:	e7fd      	b.n	c448 <DebugMon_Handler>
+
+0000c44c <am_hal_clkgen_status_get>:
+    c44c:	b1b0      	cbz	r0, c47c <am_hal_clkgen_status_get+0x30>
+    c44e:	b410      	push	{r4}
+    c450:	f04f 2140 	mov.w	r1, #1073758208	@ 0x40004000
+    c454:	4603      	mov	r3, r0
+    c456:	698c      	ldr	r4, [r1, #24]
+    c458:	4809      	ldr	r0, [pc, #36]	@ (c480 <am_hal_clkgen_status_get+0x34>)
+    c45a:	4a0a      	ldr	r2, [pc, #40]	@ (c484 <am_hal_clkgen_status_get+0x38>)
+    c45c:	f014 0f01 	tst.w	r4, #1
+    c460:	bf18      	it	ne
+    c462:	4602      	movne	r2, r0
+    c464:	601a      	str	r2, [r3, #0]
+    c466:	69ca      	ldr	r2, [r1, #28]
+    c468:	f85d 4b04 	ldr.w	r4, [sp], #4
+    c46c:	f002 0101 	and.w	r1, r2, #1
+    c470:	f3c2 0240 	ubfx	r2, r2, #1, #1
+    c474:	2000      	movs	r0, #0
+    c476:	6059      	str	r1, [r3, #4]
+    c478:	721a      	strb	r2, [r3, #8]
+    c47a:	4770      	bx	lr
+    c47c:	2006      	movs	r0, #6
+    c47e:	4770      	bx	lr
+    c480:	016e3600 	.word	0x016e3600
+    c484:	02dc6c00 	.word	0x02dc6c00
+
+0000c488 <am_hal_flash_delay>:
+    c488:	f04f 2340 	mov.w	r3, #1073758208	@ 0x40004000
+    c48c:	6b5b      	ldr	r3, [r3, #52]	@ 0x34
+    c48e:	075b      	lsls	r3, r3, #29
+    c490:	bf46      	itte	mi
+    c492:	0040      	lslmi	r0, r0, #1
+    c494:	230e      	movmi	r3, #14
+    c496:	230b      	movpl	r3, #11
+    c498:	4298      	cmp	r0, r3
+    c49a:	d902      	bls.n	c4a2 <am_hal_flash_delay+0x1a>
+    c49c:	4a01      	ldr	r2, [pc, #4]	@ (c4a4 <am_hal_flash_delay+0x1c>)
+    c49e:	1ac0      	subs	r0, r0, r3
+    c4a0:	4710      	bx	r2
+    c4a2:	4770      	bx	lr
+    c4a4:	0800009d 	.word	0x0800009d
+
+0000c4a8 <am_hal_gpio_pinconfig>:
+    c4a8:	2849      	cmp	r0, #73	@ 0x49
+    c4aa:	f200 80be 	bhi.w	c62a <am_hal_gpio_pinconfig+0x182>
+    c4ae:	e92d 4ff0 	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
+    c4b2:	4604      	mov	r4, r0
+    c4b4:	b2c8      	uxtb	r0, r1
+    c4b6:	f001 0207 	and.w	r2, r1, #7
+    c4ba:	281f      	cmp	r0, #31
+    c4bc:	b087      	sub	sp, #28
+    c4be:	f3c1 05c1 	ubfx	r5, r1, #3, #2
+    c4c2:	ea4f 03c2 	mov.w	r3, r2, lsl #3
+    c4c6:	d911      	bls.n	c4ec <am_hal_gpio_pinconfig+0x44>
+    c4c8:	f3c1 1742 	ubfx	r7, r1, #5, #3
+    c4cc:	1dbe      	adds	r6, r7, #6
+    c4ce:	f006 0607 	and.w	r6, r6, #7
+    c4d2:	2e03      	cmp	r6, #3
+    c4d4:	f043 0301 	orr.w	r3, r3, #1
+    c4d8:	f240 80a9 	bls.w	c62e <am_hal_gpio_pinconfig+0x186>
+    c4dc:	f000 00e0 	and.w	r0, r0, #224	@ 0xe0
+    c4e0:	28c0      	cmp	r0, #192	@ 0xc0
+    c4e2:	f000 80f3 	beq.w	c6cc <am_hal_gpio_pinconfig+0x224>
+    c4e6:	2820      	cmp	r0, #32
+    c4e8:	f000 80f5 	beq.w	c6d6 <am_hal_gpio_pinconfig+0x22e>
+    c4ec:	b165      	cbz	r5, c508 <am_hal_gpio_pinconfig+0x60>
+    c4ee:	2d01      	cmp	r5, #1
+    c4f0:	f000 80e1 	beq.w	c6b6 <am_hal_gpio_pinconfig+0x20e>
+    c4f4:	2d02      	cmp	r5, #2
+    c4f6:	f040 80d0 	bne.w	c69a <am_hal_gpio_pinconfig+0x1f2>
+    c4fa:	487b      	ldr	r0, [pc, #492]	@ (c6e8 <am_hal_gpio_pinconfig+0x240>)
+    c4fc:	5d00      	ldrb	r0, [r0, r4]
+    c4fe:	0740      	lsls	r0, r0, #29
+    c500:	f140 80cb 	bpl.w	c69a <am_hal_gpio_pinconfig+0x1f2>
+    c504:	f043 0380 	orr.w	r3, r3, #128	@ 0x80
+    c508:	4878      	ldr	r0, [pc, #480]	@ (c6ec <am_hal_gpio_pinconfig+0x244>)
+    c50a:	5d05      	ldrb	r5, [r0, r4]
+    c50c:	4115      	asrs	r5, r2
+    c50e:	006d      	lsls	r5, r5, #1
+    c510:	f005 0502 	and.w	r5, r5, #2
+    c514:	431d      	orrs	r5, r3
+    c516:	4b76      	ldr	r3, [pc, #472]	@ (c6f0 <am_hal_gpio_pinconfig+0x248>)
+    c518:	5d1b      	ldrb	r3, [r3, r4]
+    c51a:	4293      	cmp	r3, r2
+    c51c:	f000 8092 	beq.w	c644 <am_hal_gpio_pinconfig+0x19c>
+    c520:	f3c1 3300 	ubfx	r3, r1, #12, #1
+    c524:	f3c1 2281 	ubfx	r2, r1, #10, #2
+    c528:	f3c1 3680 	ubfx	r6, r1, #14, #1
+    c52c:	ea45 0543 	orr.w	r5, r5, r3, lsl #1
+    c530:	0a8b      	lsrs	r3, r1, #10
+    c532:	ea46 0642 	orr.w	r6, r6, r2, lsl #1
+    c536:	f003 0308 	and.w	r3, r3, #8
+    c53a:	431e      	orrs	r6, r3
+    c53c:	f3c1 2307 	ubfx	r3, r1, #8, #8
+    c540:	f003 020c 	and.w	r2, r3, #12
+    c544:	2a04      	cmp	r2, #4
+    c546:	bf18      	it	ne
+    c548:	1eca      	subne	r2, r1, #3
+    c54a:	f003 0360 	and.w	r3, r3, #96	@ 0x60
+    c54e:	bf1a      	itte	ne
+    c550:	fab2 f282 	clzne	r2, r2
+    c554:	0952      	lsrne	r2, r2, #5
+    c556:	2201      	moveq	r2, #1
+    c558:	2b40      	cmp	r3, #64	@ 0x40
+    c55a:	bf02      	ittt	eq
+    c55c:	f3c1 33c0 	ubfxeq	r3, r1, #15, #1
+    c560:	f026 0601 	biceq.w	r6, r6, #1
+    c564:	431e      	orreq	r6, r3
+    c566:	9202      	str	r2, [sp, #8]
+    c568:	00a3      	lsls	r3, r4, #2
+    c56a:	f3c1 2101 	ubfx	r1, r1, #8, #2
+    c56e:	00e2      	lsls	r2, r4, #3
+    c570:	2902      	cmp	r1, #2
+    c572:	f002 0218 	and.w	r2, r2, #24
+    c576:	d009      	beq.n	c58c <am_hal_gpio_pinconfig+0xe4>
+    c578:	2903      	cmp	r1, #3
+    c57a:	d005      	beq.n	c588 <am_hal_gpio_pinconfig+0xe0>
+    c57c:	2901      	cmp	r1, #1
+    c57e:	f000 8087 	beq.w	c690 <am_hal_gpio_pinconfig+0x1e8>
+    c582:	2100      	movs	r1, #0
+    c584:	9103      	str	r1, [sp, #12]
+    c586:	e004      	b.n	c592 <am_hal_gpio_pinconfig+0xea>
+    c588:	f045 0504 	orr.w	r5, r5, #4
+    c58c:	2101      	movs	r1, #1
+    c58e:	4091      	lsls	r1, r2
+    c590:	9103      	str	r1, [sp, #12]
+    c592:	f003 011c 	and.w	r1, r3, #28
+    c596:	f04f 080f 	mov.w	r8, #15
+    c59a:	f024 0303 	bic.w	r3, r4, #3
+    c59e:	27ff      	movs	r7, #255	@ 0xff
+    c5a0:	fa08 f801 	lsl.w	r8, r8, r1
+    c5a4:	4097      	lsls	r7, r2
+    c5a6:	f103 4a80 	add.w	sl, r3, #1073741824	@ 0x40000000
+    c5aa:	4095      	lsls	r5, r2
+    c5ac:	408e      	lsls	r6, r1
+    c5ae:	9301      	str	r3, [sp, #4]
+    c5b0:	f000 f960 	bl	c874 <am_hal_interrupt_master_disable>
+    c5b4:	9a02      	ldr	r2, [sp, #8]
+    c5b6:	f8df b160 	ldr.w	fp, [pc, #352]	@ c718 <am_hal_gpio_pinconfig+0x270>
+    c5ba:	494e      	ldr	r1, [pc, #312]	@ (c6f4 <am_hal_gpio_pinconfig+0x24c>)
+    c5bc:	9b01      	ldr	r3, [sp, #4]
+    c5be:	9005      	str	r0, [sp, #20]
+    c5c0:	ea4f 0954 	mov.w	r9, r4, lsr #1
+    c5c4:	ea6f 0808 	mvn.w	r8, r8
+    c5c8:	43ff      	mvns	r7, r7
+    c5ca:	f029 0903 	bic.w	r9, r9, #3
+    c5ce:	f50a 3a80 	add.w	sl, sl, #65536	@ 0x10000
+    c5d2:	b152      	cbz	r2, c5ea <am_hal_gpio_pinconfig+0x142>
+    c5d4:	08e0      	lsrs	r0, r4, #3
+    c5d6:	4a48      	ldr	r2, [pc, #288]	@ (c6f8 <am_hal_gpio_pinconfig+0x250>)
+    c5d8:	f000 000c 	and.w	r0, r0, #12
+    c5dc:	f004 041f 	and.w	r4, r4, #31
+    c5e0:	f04f 0e01 	mov.w	lr, #1
+    c5e4:	fa0e f404 	lsl.w	r4, lr, r4
+    c5e8:	5084      	str	r4, [r0, r2]
+    c5ea:	4844      	ldr	r0, [pc, #272]	@ (c6fc <am_hal_gpio_pinconfig+0x254>)
+    c5ec:	9a03      	ldr	r2, [sp, #12]
+    c5ee:	2473      	movs	r4, #115	@ 0x73
+    c5f0:	6744      	str	r4, [r0, #116]	@ 0x74
+    c5f2:	f8da 4000 	ldr.w	r4, [sl]
+    c5f6:	403c      	ands	r4, r7
+    c5f8:	432c      	orrs	r4, r5
+    c5fa:	f8ca 4000 	str.w	r4, [sl]
+    c5fe:	f859 4001 	ldr.w	r4, [r9, r1]
+    c602:	ea04 0408 	and.w	r4, r4, r8
+    c606:	4334      	orrs	r4, r6
+    c608:	f849 4001 	str.w	r4, [r9, r1]
+    c60c:	f853 100b 	ldr.w	r1, [r3, fp]
+    c610:	4039      	ands	r1, r7
+    c612:	2400      	movs	r4, #0
+    c614:	4311      	orrs	r1, r2
+    c616:	f843 100b 	str.w	r1, [r3, fp]
+    c61a:	6744      	str	r4, [r0, #116]	@ 0x74
+    c61c:	9805      	ldr	r0, [sp, #20]
+    c61e:	f000 f92d 	bl	c87c <am_hal_interrupt_master_set>
+    c622:	4620      	mov	r0, r4
+    c624:	b007      	add	sp, #28
+    c626:	e8bd 8ff0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+    c62a:	2006      	movs	r0, #6
+    c62c:	4770      	bx	lr
+    c62e:	482e      	ldr	r0, [pc, #184]	@ (c6e8 <am_hal_gpio_pinconfig+0x240>)
+    c630:	5d00      	ldrb	r0, [r0, r4]
+    c632:	3f02      	subs	r7, #2
+    c634:	07c6      	lsls	r6, r0, #31
+    c636:	ea43 1387 	orr.w	r3, r3, r7, lsl #6
+    c63a:	d54f      	bpl.n	c6dc <am_hal_gpio_pinconfig+0x234>
+    c63c:	2d00      	cmp	r5, #0
+    c63e:	f43f af63 	beq.w	c508 <am_hal_gpio_pinconfig+0x60>
+    c642:	e754      	b.n	c4ee <am_hal_gpio_pinconfig+0x46>
+    c644:	03ca      	lsls	r2, r1, #15
+    c646:	f3c1 4042 	ubfx	r0, r1, #17, #3
+    c64a:	d43b      	bmi.n	c6c4 <am_hal_gpio_pinconfig+0x21c>
+    c64c:	2802      	cmp	r0, #2
+    c64e:	d83b      	bhi.n	c6c8 <am_hal_gpio_pinconfig+0x220>
+    c650:	f3c1 5201 	ubfx	r2, r1, #20, #2
+    c654:	f3c1 4300 	ubfx	r3, r1, #16, #1
+    c658:	0112      	lsls	r2, r2, #4
+    c65a:	ea42 12c3 	orr.w	r2, r2, r3, lsl #7
+    c65e:	4302      	orrs	r2, r0
+    c660:	4827      	ldr	r0, [pc, #156]	@ (c700 <am_hal_gpio_pinconfig+0x258>)
+    c662:	f810 3024 	ldrb.w	r3, [r0, r4, lsl #2]
+    c666:	b2d2      	uxtb	r2, r2
+    c668:	4293      	cmp	r3, r2
+    c66a:	d01a      	beq.n	c6a2 <am_hal_gpio_pinconfig+0x1fa>
+    c66c:	eb00 0084 	add.w	r0, r0, r4, lsl #2
+    c670:	00a3      	lsls	r3, r4, #2
+    c672:	7846      	ldrb	r6, [r0, #1]
+    c674:	4296      	cmp	r6, r2
+    c676:	d033      	beq.n	c6e0 <am_hal_gpio_pinconfig+0x238>
+    c678:	7886      	ldrb	r6, [r0, #2]
+    c67a:	4296      	cmp	r6, r2
+    c67c:	d032      	beq.n	c6e4 <am_hal_gpio_pinconfig+0x23c>
+    c67e:	78c0      	ldrb	r0, [r0, #3]
+    c680:	4290      	cmp	r0, r2
+    c682:	bf08      	it	eq
+    c684:	2603      	moveq	r6, #3
+    c686:	d00e      	beq.n	c6a6 <am_hal_gpio_pinconfig+0x1fe>
+    c688:	481e      	ldr	r0, [pc, #120]	@ (c704 <am_hal_gpio_pinconfig+0x25c>)
+    c68a:	b007      	add	sp, #28
+    c68c:	e8bd 8ff0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+    c690:	2100      	movs	r1, #0
+    c692:	f045 0504 	orr.w	r5, r5, #4
+    c696:	9103      	str	r1, [sp, #12]
+    c698:	e77b      	b.n	c592 <am_hal_gpio_pinconfig+0xea>
+    c69a:	481b      	ldr	r0, [pc, #108]	@ (c708 <am_hal_gpio_pinconfig+0x260>)
+    c69c:	b007      	add	sp, #28
+    c69e:	e8bd 8ff0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+    c6a2:	2600      	movs	r6, #0
+    c6a4:	00a3      	lsls	r3, r4, #2
+    c6a6:	f3c1 5280 	ubfx	r2, r1, #22, #1
+    c6aa:	0076      	lsls	r6, r6, #1
+    c6ac:	ea46 06c2 	orr.w	r6, r6, r2, lsl #3
+    c6b0:	2200      	movs	r2, #0
+    c6b2:	9202      	str	r2, [sp, #8]
+    c6b4:	e759      	b.n	c56a <am_hal_gpio_pinconfig+0xc2>
+    c6b6:	480c      	ldr	r0, [pc, #48]	@ (c6e8 <am_hal_gpio_pinconfig+0x240>)
+    c6b8:	5d00      	ldrb	r0, [r0, r4]
+    c6ba:	0785      	lsls	r5, r0, #30
+    c6bc:	d5ed      	bpl.n	c69a <am_hal_gpio_pinconfig+0x1f2>
+    c6be:	f043 0340 	orr.w	r3, r3, #64	@ 0x40
+    c6c2:	e721      	b.n	c508 <am_hal_gpio_pinconfig+0x60>
+    c6c4:	2805      	cmp	r0, #5
+    c6c6:	d9c3      	bls.n	c650 <am_hal_gpio_pinconfig+0x1a8>
+    c6c8:	4810      	ldr	r0, [pc, #64]	@ (c70c <am_hal_gpio_pinconfig+0x264>)
+    c6ca:	e7ab      	b.n	c624 <am_hal_gpio_pinconfig+0x17c>
+    c6cc:	2c14      	cmp	r4, #20
+    c6ce:	f43f af0d 	beq.w	c4ec <am_hal_gpio_pinconfig+0x44>
+    c6d2:	480f      	ldr	r0, [pc, #60]	@ (c710 <am_hal_gpio_pinconfig+0x268>)
+    c6d4:	e7a6      	b.n	c624 <am_hal_gpio_pinconfig+0x17c>
+    c6d6:	2c14      	cmp	r4, #20
+    c6d8:	f47f af08 	bne.w	c4ec <am_hal_gpio_pinconfig+0x44>
+    c6dc:	480d      	ldr	r0, [pc, #52]	@ (c714 <am_hal_gpio_pinconfig+0x26c>)
+    c6de:	e7a1      	b.n	c624 <am_hal_gpio_pinconfig+0x17c>
+    c6e0:	2601      	movs	r6, #1
+    c6e2:	e7e0      	b.n	c6a6 <am_hal_gpio_pinconfig+0x1fe>
+    c6e4:	2602      	movs	r6, #2
+    c6e6:	e7de      	b.n	c6a6 <am_hal_gpio_pinconfig+0x1fe>
+    c6e8:	0000cb28 	.word	0x0000cb28
+    c6ec:	0000cb74 	.word	0x0000cb74
+    c6f0:	0000cadc 	.word	0x0000cadc
+    c6f4:	4001004c 	.word	0x4001004c
+    c6f8:	400100c8 	.word	0x400100c8
+    c6fc:	40010000 	.word	0x40010000
+    c700:	0000c9b4 	.word	0x0000c9b4
+    c704:	08000104 	.word	0x08000104
+    c708:	08000102 	.word	0x08000102
+    c70c:	08000103 	.word	0x08000103
+    c710:	08000101 	.word	0x08000101
+    c714:	08000100 	.word	0x08000100
+    c718:	400100f8 	.word	0x400100f8
+
+0000c71c <am_hal_gpio_state_write>:
+    c71c:	2849      	cmp	r0, #73	@ 0x49
+    c71e:	d81a      	bhi.n	c756 <am_hal_gpio_state_write+0x3a>
+    c720:	b570      	push	{r4, r5, r6, lr}
+    c722:	2905      	cmp	r1, #5
+    c724:	b082      	sub	sp, #8
+    c726:	460d      	mov	r5, r1
+    c728:	d812      	bhi.n	c750 <am_hal_gpio_state_write+0x34>
+    c72a:	f000 031f 	and.w	r3, r0, #31
+    c72e:	2201      	movs	r2, #1
+    c730:	08c0      	lsrs	r0, r0, #3
+    c732:	fa02 f603 	lsl.w	r6, r2, r3
+    c736:	f000 040c 	and.w	r4, r0, #12
+    c73a:	f000 f89b 	bl	c874 <am_hal_interrupt_master_disable>
+    c73e:	3d01      	subs	r5, #1
+    c740:	9001      	str	r0, [sp, #4]
+    c742:	2d04      	cmp	r5, #4
+    c744:	d821      	bhi.n	c78a <am_hal_gpio_state_write+0x6e>
+    c746:	e8df f005 	tbb	[pc, r5]
+    c74a:	1512      	.short	0x1512
+    c74c:	1d1a      	.short	0x1d1a
+    c74e:	08          	.byte	0x08
+    c74f:	00          	.byte	0x00
+    c750:	2006      	movs	r0, #6
+    c752:	b002      	add	sp, #8
+    c754:	bd70      	pop	{r4, r5, r6, pc}
+    c756:	2005      	movs	r0, #5
+    c758:	4770      	bx	lr
+    c75a:	4a0d      	ldr	r2, [pc, #52]	@ (c790 <am_hal_gpio_state_write+0x74>)
+    c75c:	58a3      	ldr	r3, [r4, r2]
+    c75e:	4073      	eors	r3, r6
+    c760:	50a3      	str	r3, [r4, r2]
+    c762:	9801      	ldr	r0, [sp, #4]
+    c764:	f000 f88a 	bl	c87c <am_hal_interrupt_master_set>
+    c768:	2000      	movs	r0, #0
+    c76a:	b002      	add	sp, #8
+    c76c:	bd70      	pop	{r4, r5, r6, pc}
+    c76e:	4b09      	ldr	r3, [pc, #36]	@ (c794 <am_hal_gpio_state_write+0x78>)
+    c770:	50e6      	str	r6, [r4, r3]
+    c772:	e7f6      	b.n	c762 <am_hal_gpio_state_write+0x46>
+    c774:	4a08      	ldr	r2, [pc, #32]	@ (c798 <am_hal_gpio_state_write+0x7c>)
+    c776:	58a3      	ldr	r3, [r4, r2]
+    c778:	4073      	eors	r3, r6
+    c77a:	50a3      	str	r3, [r4, r2]
+    c77c:	e7f1      	b.n	c762 <am_hal_gpio_state_write+0x46>
+    c77e:	4b04      	ldr	r3, [pc, #16]	@ (c790 <am_hal_gpio_state_write+0x74>)
+    c780:	50e6      	str	r6, [r4, r3]
+    c782:	e7ee      	b.n	c762 <am_hal_gpio_state_write+0x46>
+    c784:	4b05      	ldr	r3, [pc, #20]	@ (c79c <am_hal_gpio_state_write+0x80>)
+    c786:	50e6      	str	r6, [r4, r3]
+    c788:	e7eb      	b.n	c762 <am_hal_gpio_state_write+0x46>
+    c78a:	4b05      	ldr	r3, [pc, #20]	@ (c7a0 <am_hal_gpio_state_write+0x84>)
+    c78c:	50e6      	str	r6, [r4, r3]
+    c78e:	e7e8      	b.n	c762 <am_hal_gpio_state_write+0x46>
+    c790:	400100c8 	.word	0x400100c8
+    c794:	40010098 	.word	0x40010098
+    c798:	4001008c 	.word	0x4001008c
+    c79c:	400100bc 	.word	0x400100bc
+    c7a0:	400100a4 	.word	0x400100a4
+
+0000c7a4 <am_hal_gpio_interrupt_enable>:
+    c7a4:	6883      	ldr	r3, [r0, #8]
+    c7a6:	f5b3 6f80 	cmp.w	r3, #1024	@ 0x400
+    c7aa:	d21e      	bcs.n	c7ea <am_hal_gpio_interrupt_enable+0x46>
+    c7ac:	b510      	push	{r4, lr}
+    c7ae:	b082      	sub	sp, #8
+    c7b0:	4604      	mov	r4, r0
+    c7b2:	f000 f85f 	bl	c874 <am_hal_interrupt_master_disable>
+    c7b6:	4b0e      	ldr	r3, [pc, #56]	@ (c7f0 <am_hal_gpio_interrupt_enable+0x4c>)
+    c7b8:	9001      	str	r0, [sp, #4]
+    c7ba:	6821      	ldr	r1, [r4, #0]
+    c7bc:	f8d3 2200 	ldr.w	r2, [r3, #512]	@ 0x200
+    c7c0:	430a      	orrs	r2, r1
+    c7c2:	f8c3 2200 	str.w	r2, [r3, #512]	@ 0x200
+    c7c6:	6861      	ldr	r1, [r4, #4]
+    c7c8:	f8d3 2220 	ldr.w	r2, [r3, #544]	@ 0x220
+    c7cc:	430a      	orrs	r2, r1
+    c7ce:	f8c3 2220 	str.w	r2, [r3, #544]	@ 0x220
+    c7d2:	68a1      	ldr	r1, [r4, #8]
+    c7d4:	f8d3 2240 	ldr.w	r2, [r3, #576]	@ 0x240
+    c7d8:	430a      	orrs	r2, r1
+    c7da:	f8c3 2240 	str.w	r2, [r3, #576]	@ 0x240
+    c7de:	9801      	ldr	r0, [sp, #4]
+    c7e0:	f000 f84c 	bl	c87c <am_hal_interrupt_master_set>
+    c7e4:	2000      	movs	r0, #0
+    c7e6:	b002      	add	sp, #8
+    c7e8:	bd10      	pop	{r4, pc}
+    c7ea:	2005      	movs	r0, #5
+    c7ec:	4770      	bx	lr
+    c7ee:	bf00      	nop
+    c7f0:	40010000 	.word	0x40010000
+
+0000c7f4 <am_hal_gpio_interrupt_clear>:
+    c7f4:	b328      	cbz	r0, c842 <am_hal_gpio_interrupt_clear+0x4e>
+    c7f6:	b510      	push	{r4, lr}
+    c7f8:	6883      	ldr	r3, [r0, #8]
+    c7fa:	f5b3 6f80 	cmp.w	r3, #1024	@ 0x400
+    c7fe:	b082      	sub	sp, #8
+    c800:	4604      	mov	r4, r0
+    c802:	d21b      	bcs.n	c83c <am_hal_gpio_interrupt_clear+0x48>
+    c804:	f000 f836 	bl	c874 <am_hal_interrupt_master_disable>
+    c808:	4b0f      	ldr	r3, [pc, #60]	@ (c848 <am_hal_gpio_interrupt_clear+0x54>)
+    c80a:	9001      	str	r0, [sp, #4]
+    c80c:	6821      	ldr	r1, [r4, #0]
+    c80e:	f8d3 2208 	ldr.w	r2, [r3, #520]	@ 0x208
+    c812:	430a      	orrs	r2, r1
+    c814:	f8c3 2208 	str.w	r2, [r3, #520]	@ 0x208
+    c818:	6861      	ldr	r1, [r4, #4]
+    c81a:	f8d3 2228 	ldr.w	r2, [r3, #552]	@ 0x228
+    c81e:	430a      	orrs	r2, r1
+    c820:	f8c3 2228 	str.w	r2, [r3, #552]	@ 0x228
+    c824:	68a1      	ldr	r1, [r4, #8]
+    c826:	f8d3 2248 	ldr.w	r2, [r3, #584]	@ 0x248
+    c82a:	430a      	orrs	r2, r1
+    c82c:	f8c3 2248 	str.w	r2, [r3, #584]	@ 0x248
+    c830:	9801      	ldr	r0, [sp, #4]
+    c832:	f000 f823 	bl	c87c <am_hal_interrupt_master_set>
+    c836:	2000      	movs	r0, #0
+    c838:	b002      	add	sp, #8
+    c83a:	bd10      	pop	{r4, pc}
+    c83c:	2005      	movs	r0, #5
+    c83e:	b002      	add	sp, #8
+    c840:	bd10      	pop	{r4, pc}
+    c842:	2006      	movs	r0, #6
+    c844:	4770      	bx	lr
+    c846:	bf00      	nop
+    c848:	40010000 	.word	0x40010000
+
+0000c84c <am_hal_gpio_interrupt_register>:
+    c84c:	2849      	cmp	r0, #73	@ 0x49
+    c84e:	4603      	mov	r3, r0
+    c850:	d805      	bhi.n	c85e <am_hal_gpio_interrupt_register+0x12>
+    c852:	b131      	cbz	r1, c862 <am_hal_gpio_interrupt_register+0x16>
+    c854:	4a04      	ldr	r2, [pc, #16]	@ (c868 <am_hal_gpio_interrupt_register+0x1c>)
+    c856:	2000      	movs	r0, #0
+    c858:	f842 1023 	str.w	r1, [r2, r3, lsl #2]
+    c85c:	4770      	bx	lr
+    c85e:	2005      	movs	r0, #5
+    c860:	4770      	bx	lr
+    c862:	2006      	movs	r0, #6
+    c864:	4770      	bx	lr
+    c866:	bf00      	nop
+    c868:	10011200 	.word	0x10011200
+
+0000c86c <am_hal_interrupt_master_enable>:
+    c86c:	f3ef 8010 	mrs	r0, PRIMASK
+    c870:	b662      	cpsie	i
+    c872:	4770      	bx	lr
+
+0000c874 <am_hal_interrupt_master_disable>:
+    c874:	f3ef 8010 	mrs	r0, PRIMASK
+    c878:	b672      	cpsid	i
+    c87a:	4770      	bx	lr
+
+0000c87c <am_hal_interrupt_master_set>:
+    c87c:	f380 8810 	msr	PRIMASK, r0
+    c880:	4770      	bx	lr
+    c882:	bf00      	nop
+
+0000c884 <am_hal_mcuctrl_info_get>:
+    c884:	2900      	cmp	r1, #0
+    c886:	f000 808a 	beq.w	c99e <am_hal_mcuctrl_info_get+0x11a>
+    c88a:	2801      	cmp	r0, #1
+    c88c:	b430      	push	{r4, r5}
+    c88e:	d034      	beq.n	c8fa <am_hal_mcuctrl_info_get+0x76>
+    c890:	2802      	cmp	r0, #2
+    c892:	d018      	beq.n	c8c6 <am_hal_mcuctrl_info_get+0x42>
+    c894:	2800      	cmp	r0, #0
+    c896:	d17f      	bne.n	c998 <am_hal_mcuctrl_info_get+0x114>
+    c898:	4b42      	ldr	r3, [pc, #264]	@ (c9a4 <am_hal_mcuctrl_info_get+0x120>)
+    c89a:	699a      	ldr	r2, [r3, #24]
+    c89c:	f8d3 01a0 	ldr.w	r0, [r3, #416]	@ 0x1a0
+    c8a0:	f3c0 6081 	ubfx	r0, r0, #26, #2
+    c8a4:	7108      	strb	r0, [r1, #4]
+    c8a6:	695b      	ldr	r3, [r3, #20]
+    c8a8:	f3c2 1480 	ubfx	r4, r2, #6, #1
+    c8ac:	f3c3 0040 	ubfx	r0, r3, #1, #1
+    c8b0:	f3c2 0280 	ubfx	r2, r2, #2, #1
+    c8b4:	f003 0301 	and.w	r3, r3, #1
+    c8b8:	700c      	strb	r4, [r1, #0]
+    c8ba:	704a      	strb	r2, [r1, #1]
+    c8bc:	7088      	strb	r0, [r1, #2]
+    c8be:	70cb      	strb	r3, [r1, #3]
+    c8c0:	2000      	movs	r0, #0
+    c8c2:	bc30      	pop	{r4, r5}
+    c8c4:	4770      	bx	lr
+    c8c6:	4a37      	ldr	r2, [pc, #220]	@ (c9a4 <am_hal_mcuctrl_info_get+0x120>)
+    c8c8:	6848      	ldr	r0, [r1, #4]
+    c8ca:	f8d2 31cc 	ldr.w	r3, [r2, #460]	@ 0x1cc
+    c8ce:	f003 0401 	and.w	r4, r3, #1
+    c8d2:	700c      	strb	r4, [r1, #0]
+    c8d4:	f3c3 0440 	ubfx	r4, r3, #1, #1
+    c8d8:	720c      	strb	r4, [r1, #8]
+    c8da:	f8d2 41c4 	ldr.w	r4, [r2, #452]	@ 0x1c4
+    c8de:	60cc      	str	r4, [r1, #12]
+    c8e0:	f8d2 41c0 	ldr.w	r4, [r2, #448]	@ 0x1c0
+    c8e4:	4320      	orrs	r0, r4
+    c8e6:	f3c3 0380 	ubfx	r3, r3, #2, #1
+    c8ea:	6048      	str	r0, [r1, #4]
+    c8ec:	f8d2 21c8 	ldr.w	r2, [r2, #456]	@ 0x1c8
+    c8f0:	740b      	strb	r3, [r1, #16]
+    c8f2:	694b      	ldr	r3, [r1, #20]
+    c8f4:	4313      	orrs	r3, r2
+    c8f6:	614b      	str	r3, [r1, #20]
+    c8f8:	e7e2      	b.n	c8c0 <am_hal_mcuctrl_info_get+0x3c>
+    c8fa:	4b2a      	ldr	r3, [pc, #168]	@ (c9a4 <am_hal_mcuctrl_info_get+0x120>)
+    c8fc:	4d2a      	ldr	r5, [pc, #168]	@ (c9a8 <am_hal_mcuctrl_info_get+0x124>)
+    c8fe:	681a      	ldr	r2, [r3, #0]
+    c900:	600a      	str	r2, [r1, #0]
+    c902:	685c      	ldr	r4, [r3, #4]
+    c904:	604c      	str	r4, [r1, #4]
+    c906:	689c      	ldr	r4, [r3, #8]
+    c908:	608c      	str	r4, [r1, #8]
+    c90a:	68dc      	ldr	r4, [r3, #12]
+    c90c:	60cc      	str	r4, [r1, #12]
+    c90e:	691c      	ldr	r4, [r3, #16]
+    c910:	610c      	str	r4, [r1, #16]
+    c912:	695b      	ldr	r3, [r3, #20]
+    c914:	4c25      	ldr	r4, [pc, #148]	@ (c9ac <am_hal_mcuctrl_info_get+0x128>)
+    c916:	e9c1 3005 	strd	r3, r0, [r1, #20]
+    c91a:	f3c2 5003 	ubfx	r0, r2, #20, #4
+    c91e:	f3c2 4303 	ubfx	r3, r2, #16, #4
+    c922:	f855 0020 	ldr.w	r0, [r5, r0, lsl #2]
+    c926:	f854 3023 	ldr.w	r3, [r4, r3, lsl #2]
+    c92a:	4a21      	ldr	r2, [pc, #132]	@ (c9b0 <am_hal_mcuctrl_info_get+0x12c>)
+    c92c:	e9c1 0307 	strd	r0, r3, [r1, #28]
+    c930:	f8d2 30e0 	ldr.w	r3, [r2, #224]	@ 0xe0
+    c934:	f8d2 00e4 	ldr.w	r0, [r2, #228]	@ 0xe4
+    c938:	b2db      	uxtb	r3, r3
+    c93a:	f000 000f 	and.w	r0, r0, #15
+    c93e:	ea43 2300 	orr.w	r3, r3, r0, lsl #8
+    c942:	624b      	str	r3, [r1, #36]	@ 0x24
+    c944:	f8d2 30e4 	ldr.w	r3, [r2, #228]	@ 0xe4
+    c948:	f8d2 00e8 	ldr.w	r0, [r2, #232]	@ 0xe8
+    c94c:	f3c3 1303 	ubfx	r3, r3, #4, #4
+    c950:	f000 000f 	and.w	r0, r0, #15
+    c954:	ea43 1300 	orr.w	r3, r3, r0, lsl #4
+    c958:	628b      	str	r3, [r1, #40]	@ 0x28
+    c95a:	f8d2 30e8 	ldr.w	r3, [r2, #232]	@ 0xe8
+    c95e:	f8d2 00ec 	ldr.w	r0, [r2, #236]	@ 0xec
+    c962:	f003 03f0 	and.w	r3, r3, #240	@ 0xf0
+    c966:	f3c0 1003 	ubfx	r0, r0, #4, #4
+    c96a:	4303      	orrs	r3, r0
+    c96c:	62cb      	str	r3, [r1, #44]	@ 0x2c
+    c96e:	f8d2 40fc 	ldr.w	r4, [r2, #252]	@ 0xfc
+    c972:	f8d2 30f8 	ldr.w	r3, [r2, #248]	@ 0xf8
+    c976:	f8d2 00f4 	ldr.w	r0, [r2, #244]	@ 0xf4
+    c97a:	f8d2 20f0 	ldr.w	r2, [r2, #240]	@ 0xf0
+    c97e:	b2db      	uxtb	r3, r3
+    c980:	041b      	lsls	r3, r3, #16
+    c982:	fa5f fc82 	uxtb.w	ip, r2
+    c986:	ea43 6304 	orr.w	r3, r3, r4, lsl #24
+    c98a:	b2c2      	uxtb	r2, r0
+    c98c:	ea43 030c 	orr.w	r3, r3, ip
+    c990:	ea43 2302 	orr.w	r3, r3, r2, lsl #8
+    c994:	630b      	str	r3, [r1, #48]	@ 0x30
+    c996:	e793      	b.n	c8c0 <am_hal_mcuctrl_info_get+0x3c>
+    c998:	2006      	movs	r0, #6
+    c99a:	bc30      	pop	{r4, r5}
+    c99c:	4770      	bx	lr
+    c99e:	2006      	movs	r0, #6
+    c9a0:	4770      	bx	lr
+    c9a2:	bf00      	nop
+    c9a4:	40020000 	.word	0x40020000
+    c9a8:	0000cc08 	.word	0x0000cc08
+    c9ac:	0000cbc8 	.word	0x0000cbc8
+    c9b0:	f0000f00 	.word	0xf0000f00
+
+0000c9b4 <g_ui8NCEtable>:
+    c9b4:	0112a4a3 a4a2a1a0 92b502b3 82858483     ................
+    c9c4:	91019493 ffffffff ffffffff 00951201     ................
+    c9d4:	80028483 b2b5b401 0011a4a3 83828180     ................
+    c9e4:	10850283 90959493 a4a212a0 00b2b101     ................
+    c9f4:	85b20280 94029190 a3a2a102 00b311b0     ................
+    ca04:	92950012 0102a4a3 02b5b4b3 84828180     ................
+    ca14:	95920190 a0a501a3 b1b5b4b3 81008402     ................
+    ca24:	00959493 a1a512a3 b002b400 84820201     ................
+    ca34:	1001b190 a59211a0 11b202b0 02828101     ................
+    ca44:	10959493 00a5a493 b512b1b0 ffffffff     ................
+    ca54:	ffffffff 10119102 85820180 10029190     ................
+    ca64:	a5a200a0 b185b4b3 10020183 93928111     ................
+    ca74:	12a2a101 81b211b0 80b20201 809291a4     ................
+    ca84:	9200a190 8202b1a0 83858402 84950083     ................
+    ca94:	10a5b4a3 90b5b400 b50081b3 00929111     ................
+    caa4:	b0a2a110 0102b100 11858410 00029401     ................
+    cab4:	10a5a480 93a50090 94828101 95b291b0     ................
+    cac4:	a0a20083 0100b193 118502a3 a1b094b3     ................
+    cad4:	a2010200 02b5b401                       ........
+
+0000cadc <g_ui8nCEpins>:
+    cadc:	02070707 00080802 01020202 01010101     ................
+    caec:	01010101 01010101 01010101 01010101     ................
+    cafc:	01010101 08010101 01010008 01010101     ................
+    cb0c:	01010101 01010101 01010101 01010101     ................
+    cb1c:	01010101 01010101 00000101              ............
+
+0000cb28 <g_ui8Bit76Capabilities>:
+    cb28:	02800101 80010180 80800101 80808080     ................
+    cb38:	80808080 80808008 01800180 80808080     ................
+    cb48:	80808080 01800402 01010401 80808080     ................
+    cb58:	80800101 80808080 80808080 80808080     ................
+    cb68:	80808080 80808080 00008080              ............
+
+0000cb74 <g_ui8Inpen>:
+    cb74:	62272323 108703a1 e1005303 55418151     ##'b.....S..Q.AU
+    cb84:	4080c405 4140b101 31a03114 1180f100     ...@..@A.1.1....
+    cb94:	11c12191 304511e5 31300037 40007100     .!....E07.01.q.@
+    cba4:	01003130 01010101 01010101 a050a001     01............P.
+    cbb4:	01010101 a0a0a001 000050a0              .........P..
+
+0000cbc0 <g_AM_HAL_GPIO_OUTPUT>:
+    cbc0:	00000403                                ....
+
+0000cbc4 <g_AM_HAL_GPIO_INPUT_PULLUP>:
+    cbc4:	00001023                                #...
+
+0000cbc8 <g_am_hal_mcuctrl_sram_size>:
+    cbc8:	00004000 00008000 00010000 00020000     .@..............
+    cbd8:	00040000 00080000 00100000 00060000     ................
+    cbe8:	000c0000 00000000 00000000 00000000     ................
+	...
+
+0000cc08 <g_am_hal_mcuctrl_flash_size>:
+    cc08:	00004000 00008000 00010000 00020000     .@..............
+    cc18:	00040000 00080000 00100000 00200000     .............. .
+    cc28:	00180000 00000000 00000000 00000000     ................
+	...

@@ -1,0 +1,7 @@
+device AP510L
+if SWD
+speed 1000
+connect
+r
+g
+q

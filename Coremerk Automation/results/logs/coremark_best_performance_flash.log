@@ -1,0 +1,238 @@
+SEGGER J-Link Commander V8.52 (Compiled Jul 16 2025 12:06:00)
+DLL version V8.52, compiled Jul 16 2025 12:05:05
+
+
+J-Link Command File read successfully.
+Processing script file...
+J-Link>device AP510L
+J-Link connection not established yet but required for command.
+Connecting to J-Link via USB...O.K.
+Firmware: J-Link OB-Apollo4-CortexM compiled Jul  8 2025 10:14:23
+Hardware version: V1.00
+J-Link uptime (since boot): 0d 00h 03m 39s
+S/N: 1160002530
+USB speed mode: Full speed (12 MBit/s)
+VTref=1.800V
+J-Link>if SWD
+Selecting SWD as current target interface.
+J-Link>speed 1000
+Selecting 1000 kHz as target interface speed
+J-Link>connect
+Device "AP510L" selected.
+
+
+Connecting to target via SWD
+Found SW-DP with ID 0x4C013477
+DPIDR: 0x4C013477
+CoreSight SoC-600 or later (DPv3 detected)
+Detecting available APs
+APSpace base (BASEPTR0): 0x00000000
+APSpace size (DPIDR1.ASIZE): 12-bit (4 KB)
+AP[0]: Stopped AP scan as end of AP map has been reached
+AP[0] (APAddr 0x00000000): AHB-AP (IDR: 0x34770008)
+Iterating through AP map to find AHB-AP to use
+AP[0]: Core found
+AP[0]: AHB-AP ROM base: 0xE00FE000
+CPUID register: 0x411FD221. Implementer code: 0x41 (ARM)
+Feature set: Mainline
+Cache: L1 I/D-cache present
+Found Cortex-M55 r1p1, Little endian.
+FPUnit: 8 code (BP) slots and 0 literal slots
+Security extension: implemented
+Secure debug: enabled
+PACBTI extension: not implemented
+CoreSight components:
+ROMTbl[0] @ E00FE000
+[0][0]: E00FF000 CID B105100D PID 000BB4D2 DEVARCH 00000000 DEVTYPE 01 ROM Table
+ROMTbl[1] @ E00FF000
+[1][0]: E000E000 CID B105900D PID 000BBD22 DEVARCH 47702A04 DEVTYPE 00 ???
+[1][1]: E0001000 CID B105900D PID 000BBD22 DEVARCH 47711A02 DEVTYPE 00 DWT
+[1][2]: E0002000 CID B105900D PID 000BBD22 DEVARCH 47701A03 DEVTYPE 00 FPB
+[1][3]: E0000000 CID B105900D PID 000BBD22 DEVARCH 47701A01 DEVTYPE 43 ITM
+[1][5]: E0041000 CID B105900D PID 004BBD22 DEVARCH 47754A13 DEVTYPE 13 ETM
+[1][6]: E0003000 CID B105900D PID 000BBD22 DEVARCH 47700A06 DEVTYPE 16 ???
+[1][7]: E0042000 CID B105900D PID 000BBD22 DEVARCH 47701A14 DEVTYPE 14 CSS600-CTI
+[0][1]: E0040000 CID B105900D PID 000BBD22 DEVARCH 00000000 DEVTYPE 11 TPIU
+I-Cache L1: 32 KB, 512 Sets, 32 Bytes/Line, 2-Way
+D-Cache L1: 32 KB, 256 Sets, 32 Bytes/Line, 4-Way
+Memory zones:
+  Zone: "Default" Description: Default access mode
+Cortex-M55 identified.
+J-Link>si 1
+Disconnecting from J-Link...O.K.
+Selecting SWD as current target interface.
+Device "AP510L" selected.
+
+
+Connecting to target via SWD
+Found SW-DP with ID 0x4C013477
+DPIDR: 0x4C013477
+CoreSight SoC-600 or later (DPv3 detected)
+Detecting available APs
+APSpace base (BASEPTR0): 0x00000000
+APSpace size (DPIDR1.ASIZE): 12-bit (4 KB)
+AP[0]: Stopped AP scan as end of AP map has been reached
+AP[0] (APAddr 0x00000000): AHB-AP (IDR: 0x34770008)
+Iterating through AP map to find AHB-AP to use
+AP[0]: Core found
+AP[0]: AHB-AP ROM base: 0xE00FE000
+CPUID register: 0x411FD221. Implementer code: 0x41 (ARM)
+Feature set: Mainline
+Cache: L1 I/D-cache present
+Found Cortex-M55 r1p1, Little endian.
+FPUnit: 8 code (BP) slots and 0 literal slots
+Security extension: implemented
+Secure debug: enabled
+PACBTI extension: not implemented
+CoreSight components:
+ROMTbl[0] @ E00FE000
+[0][0]: E00FF000 CID B105100D PID 000BB4D2 DEVARCH 00000000 DEVTYPE 01 ROM Table
+ROMTbl[1] @ E00FF000
+[1][0]: E000E000 CID B105900D PID 000BBD22 DEVARCH 47702A04 DEVTYPE 00 ???
+[1][1]: E0001000 CID B105900D PID 000BBD22 DEVARCH 47711A02 DEVTYPE 00 DWT
+[1][2]: E0002000 CID B105900D PID 000BBD22 DEVARCH 47701A03 DEVTYPE 00 FPB
+[1][3]: E0000000 CID B105900D PID 000BBD22 DEVARCH 47701A01 DEVTYPE 43 ITM
+[1][5]: E0041000 CID B105900D PID 004BBD22 DEVARCH 47754A13 DEVTYPE 13 ETM
+[1][6]: E0003000 CID B105900D PID 000BBD22 DEVARCH 47700A06 DEVTYPE 16 ???
+[1][7]: E0042000 CID B105900D PID 000BBD22 DEVARCH 47701A14 DEVTYPE 14 CSS600-CTI
+[0][1]: E0040000 CID B105900D PID 000BBD22 DEVARCH 00000000 DEVTYPE 11 TPIU
+I-Cache L1: 32 KB, 512 Sets, 32 Bytes/Line, 2-Way
+D-Cache L1: 32 KB, 256 Sets, 32 Bytes/Line, 4-Way
+Memory zones:
+  Zone: "Default" Description: Default access mode
+Cortex-M55 identified.
+J-Link>speed 1000
+Selecting 1000 kHz as target interface speed
+J-Link>device AP510L
+Disconnecting from J-Link...O.K.
+Device "AP510L" selected.
+
+
+Connecting to target via SWD
+Found SW-DP with ID 0x4C013477
+DPIDR: 0x4C013477
+CoreSight SoC-600 or later (DPv3 detected)
+Detecting available APs
+APSpace base (BASEPTR0): 0x00000000
+APSpace size (DPIDR1.ASIZE): 12-bit (4 KB)
+AP[0]: Stopped AP scan as end of AP map has been reached
+AP[0] (APAddr 0x00000000): AHB-AP (IDR: 0x34770008)
+Iterating through AP map to find AHB-AP to use
+AP[0]: Core found
+AP[0]: AHB-AP ROM base: 0xE00FE000
+CPUID register: 0x411FD221. Implementer code: 0x41 (ARM)
+Feature set: Mainline
+Cache: L1 I/D-cache present
+Found Cortex-M55 r1p1, Little endian.
+FPUnit: 8 code (BP) slots and 0 literal slots
+Security extension: implemented
+Secure debug: enabled
+PACBTI extension: not implemented
+CoreSight components:
+ROMTbl[0] @ E00FE000
+[0][0]: E00FF000 CID B105100D PID 000BB4D2 DEVARCH 00000000 DEVTYPE 01 ROM Table
+ROMTbl[1] @ E00FF000
+[1][0]: E000E000 CID B105900D PID 000BBD22 DEVARCH 47702A04 DEVTYPE 00 ???
+[1][1]: E0001000 CID B105900D PID 000BBD22 DEVARCH 47711A02 DEVTYPE 00 DWT
+[1][2]: E0002000 CID B105900D PID 000BBD22 DEVARCH 47701A03 DEVTYPE 00 FPB
+[1][3]: E0000000 CID B105900D PID 000BBD22 DEVARCH 47701A01 DEVTYPE 43 ITM
+[1][5]: E0041000 CID B105900D PID 004BBD22 DEVARCH 47754A13 DEVTYPE 13 ETM
+[1][6]: E0003000 CID B105900D PID 000BBD22 DEVARCH 47700A06 DEVTYPE 16 ???
+[1][7]: E0042000 CID B105900D PID 000BBD22 DEVARCH 47701A14 DEVTYPE 14 CSS600-CTI
+[0][1]: E0040000 CID B105900D PID 000BBD22 DEVARCH 00000000 DEVTYPE 11 TPIU
+I-Cache L1: 32 KB, 512 Sets, 32 Bytes/Line, 2-Way
+D-Cache L1: 32 KB, 256 Sets, 32 Bytes/Line, 4-Way
+Memory zones:
+  Zone: "Default" Description: Default access mode
+Cortex-M55 identified.
+Memory zones:
+  Zone: "Default" Description: Default access mode
+J-Link>connect
+Device "AP510L" selected.
+
+
+Connecting to target via SWD
+Found SW-DP with ID 0x4C013477
+DPIDR: 0x4C013477
+CoreSight SoC-600 or later (DPv3 detected)
+Detecting available APs
+APSpace base (BASEPTR0): 0x00000000
+APSpace size (DPIDR1.ASIZE): 12-bit (4 KB)
+AP[0]: Stopped AP scan as end of AP map has been reached
+AP[0] (APAddr 0x00000000): AHB-AP (IDR: 0x34770008)
+Iterating through AP map to find AHB-AP to use
+AP[0]: Core found
+AP[0]: AHB-AP ROM base: 0xE00FE000
+CPUID register: 0x411FD221. Implementer code: 0x41 (ARM)
+Feature set: Mainline
+Cache: L1 I/D-cache present
+Found Cortex-M55 r1p1, Little endian.
+FPUnit: 8 code (BP) slots and 0 literal slots
+Security extension: implemented
+Secure debug: enabled
+PACBTI extension: not implemented
+CoreSight components:
+ROMTbl[0] @ E00FE000
+[0][0]: E00FF000 CID B105100D PID 000BB4D2 DEVARCH 00000000 DEVTYPE 01 ROM Table
+ROMTbl[1] @ E00FF000
+[1][0]: E000E000 CID B105900D PID 000BBD22 DEVARCH 47702A04 DEVTYPE 00 ???
+[1][1]: E0001000 CID B105900D PID 000BBD22 DEVARCH 47711A02 DEVTYPE 00 DWT
+[1][2]: E0002000 CID B105900D PID 000BBD22 DEVARCH 47701A03 DEVTYPE 00 FPB
+[1][3]: E0000000 CID B105900D PID 000BBD22 DEVARCH 47701A01 DEVTYPE 43 ITM
+[1][5]: E0041000 CID B105900D PID 004BBD22 DEVARCH 47754A13 DEVTYPE 13 ETM
+[1][6]: E0003000 CID B105900D PID 000BBD22 DEVARCH 47700A06 DEVTYPE 16 ???
+[1][7]: E0042000 CID B105900D PID 000BBD22 DEVARCH 47701A14 DEVTYPE 14 CSS600-CTI
+[0][1]: E0040000 CID B105900D PID 000BBD22 DEVARCH 00000000 DEVTYPE 11 TPIU
+I-Cache L1: 32 KB, 512 Sets, 32 Bytes/Line, 2-Way
+D-Cache L1: 32 KB, 256 Sets, 32 Bytes/Line, 4-Way
+Memory zones:
+  Zone: "Default" Description: Default access mode
+Cortex-M55 identified.
+J-Link>loadfile "C:/Users/matthew.johnson/OneDrive - Ambiq Micro Inc/Projects/Coremerk Automation/bins/coremark_best_performance.bin", 0x410000
+'loadfile': Performing implicit reset & halt of MCU.
+ResetTarget() start
+ AP510L.JLinkScript ResetTarget()
+ Ambiq Apollo5 identified. Bootldr = 0xA4000005
+ Secure device. Bootloader needs to run which will then halt when finish.
+ CPU halted after reset. Num Tries = 0x00000001
+ ResetTarget 0.
+ResetTarget() end - Took 459ms
+Device specific reset executed.
+Downloading file [C:/Users/matthew.johnson/OneDrive - Ambiq Micro Inc/Projects/Coremerk Automation/bins/coremark_best_performance.bin]...
+J-Link: Flash download: Bank 0 @ 0x00410000: 2 ranges affected (73728 bytes)
+J-Link: Flash download: Total: 6.631s (Prepare: 0.258s, Compare: 3.703s, Erase: 0.199s, Program: 1.194s, Verify: 1.135s, Restore: 0.139s)
+J-Link: Flash download: Program speed: 60 KB/s
+O.K.
+J-Link>h
+PC = 02008080, CycleCnt = 003610CC
+R0 = 00410000, R1 = 00000000, R2 = 00000000, R3 = 00000000
+R4 = 00000000, R5 = 00000000, R6 = E000EDF0, R7 = 00000000
+R8 = 2001F200, R9 = 00000000, R10= 00000000, R11= 00000000
+R12= 00000000
+SP(R13)= 2000FE18, MSP= 2000FE18, PSP= 2000FFE0, R14(LR) = 00422EE9
+XPSR = A1000000: APSR = NzCvq, EPSR = 01000000, IPSR = 000 (NoException)
+CFBP = 0C000000, CONTROL = 0C, FAULTMASK = 00, BASEPRI = 00, PRIMASK = 00
+MSPLIM = 00000000
+PSPLIM = 00000000
+
+Security extension regs:
+MSP_S = 2000FE18, MSP_NS = FFFFFFFC
+MSPLIM_S = 00000000, MSPLIM_NS = 00000000
+PSP_S = 2000FFE0, PSP_NS = FFFFFFFC
+PSPLIM_S = 00000000, PSPLIM_NS = 00000000
+CONTROL_S  = 0C, FAULTMASK_S  = 00, BASEPRI_S  = 00, PRIMASK_S  = 00
+CONTROL_NS = 04, FAULTMASK_NS = 00, BASEPRI_NS = 00, PRIMASK_NS = 00
+
+FPS0 = 00003E80, FPS1 = 00000000, FPS2 = 42000000, FPS3 = 80000000
+FPS4 = 00000000, FPS5 = 00000000, FPS6 = 00000000, FPS7 = 00000000
+FPS8 = 00000000, FPS9 = 00000000, FPS10= 00000000, FPS11= 00000000
+FPS12= 00000000, FPS13= 00000000, FPS14= 00000000, FPS15= 00000000
+FPS16= 00000000, FPS17= 00000000, FPS18= 00000000, FPS19= 00000000
+FPS20= 00000000, FPS21= 00000000, FPS22= 00000000, FPS23= 00000000
+FPS24= 00000000, FPS25= 00000000, FPS26= 00000000, FPS27= 00000000
+FPS28= 00000000, FPS29= 00000000, FPS30= 00000000, FPS31= 00000000
+FPSCR= 03040000
+J-Link>q
+
+Script processing completed.
+

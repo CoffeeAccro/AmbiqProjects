@@ -1,0 +1,634 @@
+Archive member included to satisfy reference by file (symbol)
+
+C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard\libgcc.a(_arm_truncdfsf2.o)
+                              bin/am_util_stdio.o (__aeabi_d2f)
+../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_clkgen.o)
+                              bin/am_util_delay.o (am_hal_clkgen_status_get)
+../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+                              bin/am_util_delay.o (am_hal_flash_delay)
+../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_gpio.o)
+                              bin/DAC_Click_Example.o (am_hal_gpio_pinconfig)
+../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_interrupt.o)
+                              bin/DAC_Click_Example.o (am_hal_interrupt_master_enable)
+../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_mcuctrl.o)
+                              bin/am_util_faultisr.o (am_hal_mcuctrl_info_get)
+../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_reset.o)
+                              ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_clkgen.o) (gAmHalResetStatus)
+
+Discarded input sections
+
+ .text          0x00000000        0x0 bin/am_util_delay.o
+ .data          0x00000000        0x0 bin/am_util_delay.o
+ .bss           0x00000000        0x0 bin/am_util_delay.o
+ .text.am_util_delay_cycles
+                0x00000000       0x14 bin/am_util_delay.o
+ .text.am_util_delay_us
+                0x00000000       0x38 bin/am_util_delay.o
+ .text          0x00000000        0x0 bin/am_util_faultisr.o
+ .data          0x00000000        0x0 bin/am_util_faultisr.o
+ .bss           0x00000000        0x0 bin/am_util_faultisr.o
+ .text          0x00000000        0x0 bin/am_util_id.o
+ .data          0x00000000        0x0 bin/am_util_id.o
+ .bss           0x00000000        0x0 bin/am_util_id.o
+ .rodata.g_DeviceNameApollo3p
+                0x00000000       0x12 bin/am_util_id.o
+ .rodata.g_TempRange
+                0x00000000       0x2c bin/am_util_id.o
+ .rodata.g_ui8VendorNameAmbq
+                0x00000000        0x5 bin/am_util_id.o
+ .rodata.g_ui8VendorNameUnknown
+                0x00000000        0x5 bin/am_util_id.o
+ .rodata.g_ui8DeviceNameUnknown
+                0x00000000        0xf bin/am_util_id.o
+ .text.revmaj_get
+                0x00000000       0x18 bin/am_util_id.o
+ .text.chiprev_set
+                0x00000000       0x46 bin/am_util_id.o
+ .text.am_util_id_device
+                0x00000000       0xdc bin/am_util_id.o
+ .debug_info    0x00000000      0x66c bin/am_util_id.o
+ .debug_abbrev  0x00000000      0x183 bin/am_util_id.o
+ .debug_aranges
+                0x00000000       0x30 bin/am_util_id.o
+ .debug_rnglists
+                0x00000000       0x20 bin/am_util_id.o
+ .debug_line    0x00000000      0x272 bin/am_util_id.o
+ .debug_str     0x00000000      0xca4 bin/am_util_id.o
+ .comment       0x00000000       0x45 bin/am_util_id.o
+ .debug_frame   0x00000000       0x5c bin/am_util_id.o
+ .ARM.attributes
+                0x00000000       0x34 bin/am_util_id.o
+ .text          0x00000000        0x0 bin/am_util_stdio.o
+ .data          0x00000000        0x0 bin/am_util_stdio.o
+ .bss           0x00000000        0x0 bin/am_util_stdio.o
+ .bss.g_pfnCharPrint
+                0x00000000        0x4 bin/am_util_stdio.o
+ .bss.g_prfbuf  0x00000000      0x400 bin/am_util_stdio.o
+ .bss.g_bTxtXlate
+                0x00000000        0x1 bin/am_util_stdio.o
+ .text.am_util_stdio_printf_init
+                0x00000000       0x14 bin/am_util_stdio.o
+ .text.am_util_stdio_strtoul
+                0x00000000       0xfe bin/am_util_stdio.o
+ .text.divu64_10
+                0x00000000      0x1e8 bin/am_util_stdio.o
+ .text.ndigits_in_u64
+                0x00000000       0x3e bin/am_util_stdio.o
+ .text.ndigits_in_i64
+                0x00000000       0x34 bin/am_util_stdio.o
+ .text.ndigits_in_hex
+                0x00000000       0x46 bin/am_util_stdio.o
+ .text.decstr_to_int
+                0x00000000       0x88 bin/am_util_stdio.o
+ .text.uint64_to_str
+                0x00000000       0x8a bin/am_util_stdio.o
+ .text.uint64_to_hexstr
+                0x00000000       0xc0 bin/am_util_stdio.o
+ .text.simple_strlen
+                0x00000000       0x2c bin/am_util_stdio.o
+ .text.padbuffer
+                0x00000000       0x44 bin/am_util_stdio.o
+ .text.am_util_stdio_textmode_set
+                0x00000000       0x28 bin/am_util_stdio.o
+ .text.ftoa     0x00000000      0x1fc bin/am_util_stdio.o
+ .text.am_util_stdio_vsprintf
+                0x00000000      0x618 bin/am_util_stdio.o
+ .text.am_util_stdio_sprintf
+                0x00000000       0x26 bin/am_util_stdio.o
+ .text.am_util_stdio_printf
+                0x00000000       0x40 bin/am_util_stdio.o
+ .text.am_util_stdio_vsnprintf
+                0x00000000       0x64 bin/am_util_stdio.o
+ .text.am_util_stdio_snprintf
+                0x00000000       0x2a bin/am_util_stdio.o
+ .text.am_util_stdio_vprintf
+                0x00000000       0x3c bin/am_util_stdio.o
+ .rodata        0x00000000       0x13 bin/am_util_stdio.o
+ .text.am_util_stdio_terminal_clear
+                0x00000000       0x10 bin/am_util_stdio.o
+ .debug_info    0x00000000      0x9d3 bin/am_util_stdio.o
+ .debug_abbrev  0x00000000      0x255 bin/am_util_stdio.o
+ .debug_aranges
+                0x00000000       0xb8 bin/am_util_stdio.o
+ .debug_rnglists
+                0x00000000       0x8c bin/am_util_stdio.o
+ .debug_line    0x00000000      0xa54 bin/am_util_stdio.o
+ .debug_str     0x00000000      0x59b bin/am_util_stdio.o
+ .comment       0x00000000       0x45 bin/am_util_stdio.o
+ .debug_frame   0x00000000      0x294 bin/am_util_stdio.o
+ .ARM.attributes
+                0x00000000       0x34 bin/am_util_stdio.o
+ .text          0x00000000        0x0 bin/DAC_Click_Example.o
+ .data          0x00000000        0x0 bin/DAC_Click_Example.o
+ .bss           0x00000000        0x0 bin/DAC_Click_Example.o
+ .bss.Wrka      0x00000000        0xc bin/DAC_Click_Example.o
+ .text          0x00000000        0x0 bin/startup_gcc.o
+ .data          0x00000000        0x0 bin/startup_gcc.o
+ .bss           0x00000000        0x0 bin/startup_gcc.o
+ .text          0x00000000       0xa0 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard\libgcc.a(_arm_truncdfsf2.o)
+ .data          0x00000000        0x0 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard\libgcc.a(_arm_truncdfsf2.o)
+ .bss           0x00000000        0x0 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard\libgcc.a(_arm_truncdfsf2.o)
+ .debug_line_str
+                0x00000000       0xce C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard\libgcc.a(_arm_truncdfsf2.o)
+ .debug_frame   0x00000000       0x24 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard\libgcc.a(_arm_truncdfsf2.o)
+ .ARM.attributes
+                0x00000000       0x22 C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard\libgcc.a(_arm_truncdfsf2.o)
+ .text          0x00000000        0x0 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_clkgen.o)
+ .data          0x00000000        0x0 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_clkgen.o)
+ .bss           0x00000000        0x0 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_clkgen.o)
+ .text.am_hal_clkgen_control
+                0x00000000      0x124 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_clkgen.o)
+ .text.am_hal_clkgen_clkout_enable
+                0x00000000       0x48 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_clkgen.o)
+ .text.am_hal_clkgen_interrupt_enable
+                0x00000000       0x1c ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_clkgen.o)
+ .text.am_hal_clkgen_interrupt_disable
+                0x00000000       0x20 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_clkgen.o)
+ .text.am_hal_clkgen_interrupt_clear
+                0x00000000       0x18 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_clkgen.o)
+ .text.am_hal_clkgen_interrupt_status_get
+                0x00000000       0x1c ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_clkgen.o)
+ .text.am_hal_clkgen_interrupt_set
+                0x00000000       0x18 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_clkgen.o)
+ .text          0x00000000        0x0 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .data          0x00000000        0x0 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .bss           0x00000000        0x0 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .text.am_hal_flash_mass_erase
+                0x00000000        0x8 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .text.am_hal_flash_page_erase
+                0x00000000       0x24 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .text.am_hal_flash_program_main
+                0x00000000       0x80 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .text.am_hal_flash_clear_bits
+                0x00000000       0x20 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .text.am_hal_flash_program_info
+                0x00000000       0x68 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .text.am_hal_flash_erase_info
+                0x00000000        0x8 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .text.am_hal_flash_erase_main_plus_info
+                0x00000000        0x8 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .text.am_hal_flash_erase_main_plus_info_both_instances
+                0x00000000        0x8 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .text.am_hal_flash_recovery
+                0x00000000       0x2c ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .text.am_hal_flash_delay_status_change
+                0x00000000       0x50 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .text.am_hal_flash_delay_status_check
+                0x00000000       0x6c ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .text.am_hal_flash_customer_info_signature_check
+                0x00000000       0x48 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .text.am_hal_flash_info_signature_set
+                0x00000000       0xac ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .text.am_hal_flash_info_erase_disable
+                0x00000000       0xc0 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .text.am_hal_flash_info_erase_disable_check
+                0x00000000       0x48 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .text.am_hal_flash_info_program_disable
+                0x00000000       0xc8 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .text.am_hal_flash_info_program_disable_get
+                0x00000000       0x48 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .text.am_hal_flash_wipe_flash_enable
+                0x00000000       0xc0 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .text.am_hal_flash_wipe_flash_enable_check
+                0x00000000       0x48 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .text.am_hal_flash_wipe_sram_enable
+                0x00000000       0xc0 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .text.am_hal_flash_wipe_sram_enable_check
+                0x00000000       0x48 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .text.am_hal_flash_swo_disable
+                0x00000000       0xc0 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .text.am_hal_flash_swo_disable_check
+                0x00000000       0x48 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .text.am_hal_flash_debugger_disable
+                0x00000000       0xc0 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .text.am_hal_flash_debugger_disable_check
+                0x00000000       0x44 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .text.am_hal_flash_copy_protect_set
+                0x00000000      0x114 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .text.am_hal_flash_copy_protect_check
+                0x00000000       0x88 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .text.am_hal_flash_write_protect_set
+                0x00000000      0x114 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .text.am_hal_flash_write_protect_check
+                0x00000000       0x88 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .text.am_hal_flash_load_ui32
+                0x00000000        0x8 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .text.am_hal_flash_store_ui32
+                0x00000000        0xc ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .data.SRAM_write_ui32
+                0x00000000        0xc ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .data.WakeWAfunc
+                0x00000000        0x4 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .rodata.WakeWorkaround
+                0x00000000       0x30 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .rodata.ui32SramMaxAddr
+                0x00000000        0x4 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .rodata.g_am_hal_flash
+                0x00000000       0x60 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .text          0x00000000        0x0 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_gpio.o)
+ .data          0x00000000        0x0 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_gpio.o)
+ .bss           0x00000000        0x0 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_gpio.o)
+ .text.am_hal_gpio_pinconfig_get
+                0x00000000       0xec ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_gpio.o)
+ .text.am_hal_gpio_fast_pinconfig
+                0x00000000      0x138 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_gpio.o)
+ .text.am_hal_gpio_state_read
+                0x00000000       0x64 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_gpio.o)
+ .text.am_hal_gpio_interrupt_disable
+                0x00000000       0x5c ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_gpio.o)
+ .text.am_hal_gpio_interrupt_status_get
+                0x00000000       0x78 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_gpio.o)
+ .text.am_hal_gpio_interrupt_register_adv
+                0x00000000       0x30 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_gpio.o)
+ .text.am_hal_gpio_interrupt_service
+                0x00000000       0xa0 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_gpio.o)
+ .text.am_hal_gpio_isinput
+                0x00000000       0x24 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_gpio.o)
+ .text.am_hal_gpio_isgpio
+                0x00000000       0x4c ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_gpio.o)
+ .bss.gpio_pHandlerCtxt
+                0x00000000      0x128 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_gpio.o)
+ .rodata.g_AM_HAL_GPIO_OUTPUT_WITH_READ
+                0x00000000        0x4 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_gpio.o)
+ .rodata.g_AM_HAL_GPIO_OUTPUT_12
+                0x00000000        0x4 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_gpio.o)
+ .rodata.g_AM_HAL_GPIO_OUTPUT_8
+                0x00000000        0x4 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_gpio.o)
+ .rodata.g_AM_HAL_GPIO_OUTPUT_4
+                0x00000000        0x4 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_gpio.o)
+ .rodata.g_AM_HAL_GPIO_INPUT_PULLUP_24
+                0x00000000        0x4 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_gpio.o)
+ .rodata.g_AM_HAL_GPIO_INPUT_PULLUP_12
+                0x00000000        0x4 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_gpio.o)
+ .rodata.g_AM_HAL_GPIO_INPUT_PULLUP_6
+                0x00000000        0x4 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_gpio.o)
+ .rodata.g_AM_HAL_GPIO_INPUT_PULLUP_1_5
+                0x00000000        0x4 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_gpio.o)
+ .rodata.g_AM_HAL_GPIO_INPUT
+                0x00000000        0x4 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_gpio.o)
+ .rodata.g_AM_HAL_GPIO_TRISTATE
+                0x00000000        0x4 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_gpio.o)
+ .rodata.g_AM_HAL_GPIO_DISABLE
+                0x00000000        0x4 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_gpio.o)
+ .rodata.g_AM_HAL_GPIO_DEFAULT
+                0x00000000        0x4 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_gpio.o)
+ .text          0x00000000        0x0 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_interrupt.o)
+ .data          0x00000000        0x0 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_interrupt.o)
+ .bss           0x00000000        0x0 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_interrupt.o)
+ .text          0x00000000        0x0 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_mcuctrl.o)
+ .data          0x00000000        0x0 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_mcuctrl.o)
+ .bss           0x00000000        0x0 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_mcuctrl.o)
+ .text.am_hal_mcuctrl_control
+                0x00000000      0x174 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_mcuctrl.o)
+ .text.am_hal_mcuctrl_status_get
+                0x00000000       0x64 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_mcuctrl.o)
+ .text          0x00000000        0x0 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_reset.o)
+ .data          0x00000000        0x0 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_reset.o)
+ .bss           0x00000000        0x0 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_reset.o)
+ .text.am_hal_reset_configure
+                0x00000000       0x44 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_reset.o)
+ .text.am_hal_reset_control
+                0x00000000       0x40 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_reset.o)
+ .text.am_hal_reset_status_get
+                0x00000000       0x90 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_reset.o)
+ .text.am_hal_reset_interrupt_enable
+                0x00000000       0x28 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_reset.o)
+ .text.am_hal_reset_interrupt_disable
+                0x00000000       0x28 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_reset.o)
+ .text.am_hal_reset_interrupt_clear
+                0x00000000        0xc ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_reset.o)
+ .text.am_hal_reset_interrupt_status_get
+                0x00000000       0x14 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_reset.o)
+ .rodata.CSWTCH.19
+                0x00000000        0x4 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_reset.o)
+ .rodata.CSWTCH.18
+                0x00000000       0x10 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_reset.o)
+ .bss.gAmHalResetStatus
+                0x00000000        0x4 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_reset.o)
+ .comment       0x00000000       0x45 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_reset.o)
+ .ARM.attributes
+                0x00000000       0x34 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_reset.o)
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+ROMEM            0x0000c000         0x001f4000         xr
+RWMEM            0x10011000         0x000af000         xrw
+TCM              0x10000000         0x00010000         xrw
+STACKMEM         0x10010000         0x00001000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+
+.text           0x0000c000      0xc48
+                0x0000c000                        . = ALIGN (0x4)
+ *(.isr_vector)
+ .isr_vector    0x0000c000       0xc8 bin/startup_gcc.o
+                0x0000c000                g_am_pfnVectors
+ *(.patch)
+ .patch         0x0000c0c8       0x38 bin/startup_gcc.o
+                0x0000c0c8                __Patchable
+ *(.text)
+ *(.text*)
+ .text.am_util_delay_ms
+                0x0000c100       0x38 bin/am_util_delay.o
+                0x0000c100                am_util_delay_ms
+ .text.HardFault_Handler
+                0x0000c138       0x28 bin/am_util_faultisr.o
+                0x0000c138                HardFault_Handler
+ .text.am_getStackedReg
+                0x0000c160       0x16 bin/am_util_faultisr.o
+                0x0000c160                am_getStackedReg
+ *fill*         0x0000c176        0x2 
+ .text.am_util_faultisr_collect_data
+                0x0000c178       0xec bin/am_util_faultisr.o
+                0x0000c178                am_util_faultisr_collect_data
+ .text.am_valid_sp
+                0x0000c264       0x24 bin/am_util_faultisr.o
+                0x0000c264                am_valid_sp
+ .text.__NVIC_EnableIRQ
+                0x0000c288       0x34 bin/DAC_Click_Example.o
+ .text.AM_HAL_GPIO_MASKBIT
+                0x0000c2bc       0x24 bin/DAC_Click_Example.o
+ .text.am_gpio_isr
+                0x0000c2e0       0x44 bin/DAC_Click_Example.o
+                0x0000c2e0                am_gpio_isr
+ .text.main     0x0000c324       0x94 bin/DAC_Click_Example.o
+                0x0000c324                main
+ .text.Reset_Handler
+                0x0000c3b8       0x88 bin/startup_gcc.o
+                0x0000c3b8                Reset_Handler
+ .text.NMI_Handler
+                0x0000c440        0x4 bin/startup_gcc.o
+                0x0000c440                NMI_Handler
+ .text.HardFault_Handler
+                0x0000c444        0x4 bin/startup_gcc.o
+                0x0000c444                MemManage_Handler
+                0x0000c444                BusFault_Handler
+                0x0000c444                UsageFault_Handler
+ .text.am_default_isr
+                0x0000c448        0x4 bin/startup_gcc.o
+                0x0000c448                DebugMon_Handler
+                0x0000c448                am_iomaster4_isr
+                0x0000c448                SysTick_Handler
+                0x0000c448                PendSV_Handler
+                0x0000c448                am_rtc_isr
+                0x0000c448                am_stimer_cmpr3_isr
+                0x0000c448                am_adc_isr
+                0x0000c448                am_iomaster3_isr
+                0x0000c448                am_clkgen_isr
+                0x0000c448                am_stimer_isr
+                0x0000c448                am_software0_isr
+                0x0000c448                am_stimer_cmpr5_isr
+                0x0000c448                am_iomaster5_isr
+                0x0000c448                am_pdm0_isr
+                0x0000c448                am_uart_isr
+                0x0000c448                am_ctimer_isr
+                0x0000c448                am_ioslave_acc_isr
+                0x0000c448                am_mspi0_isr
+                0x0000c448                am_stimer_cmpr6_isr
+                0x0000c448                am_iomaster1_isr
+                0x0000c448                am_brownout_isr
+                0x0000c448                am_vcomp_isr
+                0x0000c448                am_stimer_cmpr1_isr
+                0x0000c448                am_iomaster2_isr
+                0x0000c448                am_mspi2_isr
+                0x0000c448                SVC_Handler
+                0x0000c448                am_stimer_cmpr2_isr
+                0x0000c448                am_ioslave_ios_isr
+                0x0000c448                am_mspi1_isr
+                0x0000c448                am_uart1_isr
+                0x0000c448                am_stimer_cmpr7_isr
+                0x0000c448                am_scard_isr
+                0x0000c448                am_watchdog_isr
+                0x0000c448                am_stimer_cmpr0_isr
+                0x0000c448                am_iomaster0_isr
+                0x0000c448                am_ble_isr
+                0x0000c448                am_stimer_cmpr4_isr
+                0x0000c448                am_default_isr
+ .text.am_hal_clkgen_status_get
+                0x0000c44c       0x3c ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_clkgen.o)
+                0x0000c44c                am_hal_clkgen_status_get
+ .text.am_hal_flash_delay
+                0x0000c488       0x20 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+                0x0000c488                am_hal_flash_delay
+ .text.am_hal_gpio_pinconfig
+                0x0000c4a8      0x274 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_gpio.o)
+                0x0000c4a8                am_hal_gpio_pinconfig
+ .text.am_hal_gpio_state_write
+                0x0000c71c       0x88 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_gpio.o)
+                0x0000c71c                am_hal_gpio_state_write
+ .text.am_hal_gpio_interrupt_enable
+                0x0000c7a4       0x50 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_gpio.o)
+                0x0000c7a4                am_hal_gpio_interrupt_enable
+ .text.am_hal_gpio_interrupt_clear
+                0x0000c7f4       0x58 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_gpio.o)
+                0x0000c7f4                am_hal_gpio_interrupt_clear
+ .text.am_hal_gpio_interrupt_register
+                0x0000c84c       0x20 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_gpio.o)
+                0x0000c84c                am_hal_gpio_interrupt_register
+ .text.am_hal_interrupt_master_enable
+                0x0000c86c        0x8 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_interrupt.o)
+                0x0000c86c                am_hal_interrupt_master_enable
+ .text.am_hal_interrupt_master_disable
+                0x0000c874        0x8 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_interrupt.o)
+                0x0000c874                am_hal_interrupt_master_disable
+ .text.am_hal_interrupt_master_set
+                0x0000c87c        0x8 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_interrupt.o)
+                0x0000c87c                am_hal_interrupt_master_set
+ .text.am_hal_mcuctrl_info_get
+                0x0000c884      0x130 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_mcuctrl.o)
+                0x0000c884                am_hal_mcuctrl_info_get
+ *(.rodata)
+ *(.rodata*)
+ .rodata.g_ui8NCEtable
+                0x0000c9b4      0x128 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_gpio.o)
+ .rodata.g_ui8nCEpins
+                0x0000cadc       0x4a ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_gpio.o)
+ *fill*         0x0000cb26        0x2 
+ .rodata.g_ui8Bit76Capabilities
+                0x0000cb28       0x4a ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_gpio.o)
+ *fill*         0x0000cb72        0x2 
+ .rodata.g_ui8Inpen
+                0x0000cb74       0x4a ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_gpio.o)
+ *fill*         0x0000cbbe        0x2 
+ .rodata.g_AM_HAL_GPIO_OUTPUT
+                0x0000cbc0        0x4 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_gpio.o)
+                0x0000cbc0                g_AM_HAL_GPIO_OUTPUT
+ .rodata.g_AM_HAL_GPIO_INPUT_PULLUP
+                0x0000cbc4        0x4 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_gpio.o)
+                0x0000cbc4                g_AM_HAL_GPIO_INPUT_PULLUP
+ .rodata.g_am_hal_mcuctrl_sram_size
+                0x0000cbc8       0x40 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_mcuctrl.o)
+                0x0000cbc8                g_am_hal_mcuctrl_sram_size
+ .rodata.g_am_hal_mcuctrl_flash_size
+                0x0000cc08       0x40 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_mcuctrl.o)
+                0x0000cc08                g_am_hal_mcuctrl_flash_size
+                0x0000cc48                        . = ALIGN (0x4)
+                0x0000cc48                        _etext = .
+
+.glue_7         0x0000cc48        0x0
+ .glue_7        0x0000cc48        0x0 linker stubs
+
+.glue_7t        0x0000cc48        0x0
+ .glue_7t       0x0000cc48        0x0 linker stubs
+
+.vfp11_veneer   0x0000cc48        0x0
+ .vfp11_veneer  0x0000cc48        0x0 linker stubs
+
+.v4_bx          0x0000cc48        0x0
+ .v4_bx         0x0000cc48        0x0 linker stubs
+
+.iplt           0x0000cc48        0x0
+ .iplt          0x0000cc48        0x0 bin/am_util_delay.o
+
+.rel.dyn        0x0000cc48        0x0
+ .rel.iplt      0x0000cc48        0x0 bin/am_util_delay.o
+
+.data           0x10011000        0x0 load address 0x0000cc48
+                0x10011000                        . = ALIGN (0x4)
+                0x10011000                        _sdata = .
+ *(.data)
+ *(.data*)
+                0x10011000                        . = ALIGN (0x4)
+                0x10011000                        _edata = .
+                0x0000cc48                        _init_data = LOADADDR (.data)
+
+.igot.plt       0x10011000        0x0 load address 0x0000cc48
+ .igot.plt      0x10011000        0x0 bin/am_util_delay.o
+
+.tcm            0x10000000        0x0 load address 0x0000cc48
+                0x10000000                        . = ALIGN (0x4)
+                0x10000000                        _stcm = .
+ *(.tcm)
+ *(.tcm*)
+                0x10000000                        . = ALIGN (0x4)
+                0x10000000                        _etcm = .
+                0x0000cc48                        _init_tcm = LOADADDR (.tcm)
+
+.stack          0x10010000     0x1000
+                0x10010000                        . = ALIGN (0x8)
+ *(.stack)
+ .stack         0x10010000     0x1000 bin/startup_gcc.o
+ *(.stack*)
+                0x10011000                        . = ALIGN (0x8)
+
+.bss            0x10011000      0x328
+                0x10011000                        . = ALIGN (0x4)
+                0x10011000                        _sbss = .
+ *(.bss)
+ *(.bss*)
+ .bss.gFaultStack
+                0x10011000      0x200 bin/am_util_faultisr.o
+                0x10011000                gFaultStack
+ .bss.gpio_ppfnHandlers
+                0x10011200      0x128 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_gpio.o)
+ *(COMMON)
+                0x10011328                        . = ALIGN (0x4)
+                0x10011328                        _ebss = .
+
+.ARM.attributes
+                0x00000000       0x34
+ *(.ARM.attributes)
+ .ARM.attributes
+                0x00000000       0x34 bin/am_util_delay.o
+ .ARM.attributes
+                0x00000034       0x34 bin/am_util_faultisr.o
+ .ARM.attributes
+                0x00000068       0x34 bin/DAC_Click_Example.o
+ .ARM.attributes
+                0x0000009c       0x34 bin/startup_gcc.o
+ .ARM.attributes
+                0x000000d0       0x34 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_clkgen.o)
+ .ARM.attributes
+                0x00000104       0x34 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .ARM.attributes
+                0x00000138       0x34 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_gpio.o)
+ .ARM.attributes
+                0x0000016c       0x34 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_interrupt.o)
+ .ARM.attributes
+                0x000001a0       0x34 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_mcuctrl.o)
+LOAD bin/am_util_delay.o
+LOAD bin/am_util_faultisr.o
+LOAD bin/am_util_id.o
+LOAD bin/am_util_stdio.o
+LOAD bin/DAC_Click_Example.o
+LOAD bin/startup_gcc.o
+START GROUP
+LOAD C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard\libm.a
+LOAD C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard\libc.a
+LOAD C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard\libgcc.a
+LOAD ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a
+LOAD ../../../bsp/gcc/bin/libam_bsp.a
+END GROUP
+START GROUP
+LOAD C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard\libgcc.a
+LOAD C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/13.2 Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/thumb/v7e-m+fp/hard\libc.a
+END GROUP
+OUTPUT(bin/GPIO_Interrupt_example.axf elf32-littlearm)
+LOAD linker stubs
+
+.debug_info     0x00000000     0x145b
+ .debug_info    0x00000000      0x1ad bin/am_util_delay.o
+ .debug_info    0x000001ad      0x5b3 bin/am_util_faultisr.o
+ .debug_info    0x00000760      0xba5 bin/DAC_Click_Example.o
+ .debug_info    0x00001305      0x156 bin/startup_gcc.o
+
+.debug_abbrev   0x00000000      0x621
+ .debug_abbrev  0x00000000       0xf1 bin/am_util_delay.o
+ .debug_abbrev  0x000000f1      0x18b bin/am_util_faultisr.o
+ .debug_abbrev  0x0000027c      0x2cc bin/DAC_Click_Example.o
+ .debug_abbrev  0x00000548       0xd9 bin/startup_gcc.o
+
+.debug_aranges  0x00000000       0xd8
+ .debug_aranges
+                0x00000000       0x30 bin/am_util_delay.o
+ .debug_aranges
+                0x00000030       0x38 bin/am_util_faultisr.o
+ .debug_aranges
+                0x00000068       0x38 bin/DAC_Click_Example.o
+ .debug_aranges
+                0x000000a0       0x38 bin/startup_gcc.o
+
+.debug_rnglists
+                0x00000000       0x90
+ .debug_rnglists
+                0x00000000       0x1f bin/am_util_delay.o
+ .debug_rnglists
+                0x0000001f       0x26 bin/am_util_faultisr.o
+ .debug_rnglists
+                0x00000045       0x26 bin/DAC_Click_Example.o
+ .debug_rnglists
+                0x0000006b       0x25 bin/startup_gcc.o
+
+.debug_line     0x00000000      0x8b7
+ .debug_line    0x00000000      0x1c5 bin/am_util_delay.o
+ .debug_line    0x000001c5      0x2c9 bin/am_util_faultisr.o
+ .debug_line    0x0000048e      0x2ba bin/DAC_Click_Example.o
+ .debug_line    0x00000748      0x16f bin/startup_gcc.o
+
+.debug_str      0x00000000     0x1280
+ .debug_str     0x00000000     0x1280 bin/am_util_delay.o
+                                0x2a6 (size before relaxing)
+ .debug_str     0x00001280      0xbab bin/am_util_faultisr.o
+ .debug_str     0x00001280      0xf64 bin/DAC_Click_Example.o
+ .debug_str     0x00001280      0x202 bin/startup_gcc.o
+
+.comment        0x00000000       0x44
+ .comment       0x00000000       0x44 bin/am_util_delay.o
+                                 0x45 (size before relaxing)
+ .comment       0x00000044       0x45 bin/am_util_faultisr.o
+ .comment       0x00000044       0x45 bin/DAC_Click_Example.o
+ .comment       0x00000044       0x45 bin/startup_gcc.o
+ .comment       0x00000044       0x45 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_clkgen.o)
+ .comment       0x00000044       0x45 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_flash.o)
+ .comment       0x00000044       0x45 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_gpio.o)
+ .comment       0x00000044       0x45 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_interrupt.o)
+ .comment       0x00000044       0x45 ../../../../../mcu/apollo3p/hal/gcc/bin/libam_hal.a(am_hal_mcuctrl.o)
+
+.debug_frame    0x00000000      0x190
+ .debug_frame   0x00000000       0x64 bin/am_util_delay.o
+ .debug_frame   0x00000064       0x68 bin/am_util_faultisr.o
+ .debug_frame   0x000000cc       0x74 bin/DAC_Click_Example.o
+ .debug_frame   0x00000140       0x50 bin/startup_gcc.o

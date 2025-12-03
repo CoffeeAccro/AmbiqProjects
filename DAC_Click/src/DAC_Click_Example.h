@@ -1,0 +1,3 @@
+#define LED_PIN     AM_BSP_GPIO_LED0
+#define BUTTON_PIN  AM_BSP_GPIO_BUTTON0
+#define MCP4921_CS_PIN            AM_BSP_GPIO_IOM0_CS // Your CS pin

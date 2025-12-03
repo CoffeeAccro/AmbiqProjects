@@ -1,0 +1,15 @@
+{
+    "cmake.configureOnOpen": true,
+    "cortex-debug.variableUseNaturalFormat": false,
+    "cortex-debug.registerUseNaturalFormat": false,
+    "files.associations": {
+        "__locale": "cpp",
+        "__string": "cpp",
+        "string": "cpp",
+        "string_view": "cpp",
+        "am_bsp.h": "c",
+        "am_devices_button.h": "c",
+        "am_devices_led.h": "c",
+        "am_bsp_pins.h": "c"
+    }
+}

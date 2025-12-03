@@ -1,0 +1,76 @@
+SEGGER J-Link Commander V8.52 (Compiled Jul 16 2025 12:06:00)
+DLL version V8.52, compiled Jul 16 2025 12:05:05
+
+
+J-Link Command File read successfully.
+Processing script file...
+J-Link>device AP510L
+J-Link connection not established yet but required for command.
+Connecting to J-Link via USB...O.K.
+Firmware: J-Link OB-Apollo4-CortexM compiled Jul  8 2025 10:14:23
+Hardware version: V1.00
+J-Link uptime (since boot): 0d 03h 08m 30s
+S/N: 1160002530
+USB speed mode: Full speed (12 MBit/s)
+VTref=1.800V
+J-Link>if SWD
+Selecting SWD as current target interface.
+J-Link>speed 1000
+Selecting 1000 kHz as target interface speed
+J-Link>connect
+Device "AP510L" selected.
+
+
+Connecting to target via SWD
+Found SW-DP with ID 0x4C013477
+DPIDR: 0x4C013477
+CoreSight SoC-600 or later (DPv3 detected)
+Detecting available APs
+APSpace base (BASEPTR0): 0x00000000
+APSpace size (DPIDR1.ASIZE): 12-bit (4 KB)
+AP[0]: Stopped AP scan as end of AP map has been reached
+AP[0] (APAddr 0x00000000): AHB-AP (IDR: 0x34770008)
+Iterating through AP map to find AHB-AP to use
+AP[0]: Core found
+AP[0]: AHB-AP ROM base: 0xE00FE000
+CPUID register: 0x411FD221. Implementer code: 0x41 (ARM)
+Feature set: Mainline
+Cache: L1 I/D-cache present
+Found Cortex-M55 r1p1, Little endian.
+FPUnit: 8 code (BP) slots and 0 literal slots
+Security extension: implemented
+Secure debug: enabled
+PACBTI extension: not implemented
+CoreSight components:
+ROMTbl[0] @ E00FE000
+[0][0]: E00FF000 CID B105100D PID 000BB4D2 DEVARCH 00000000 DEVTYPE 01 ROM Table
+ROMTbl[1] @ E00FF000
+[1][0]: E000E000 CID B105900D PID 000BBD22 DEVARCH 47702A04 DEVTYPE 00 ???
+[1][1]: E0001000 CID B105900D PID 000BBD22 DEVARCH 47711A02 DEVTYPE 00 DWT
+[1][2]: E0002000 CID B105900D PID 000BBD22 DEVARCH 47701A03 DEVTYPE 00 FPB
+[1][3]: E0000000 CID B105900D PID 000BBD22 DEVARCH 47701A01 DEVTYPE 43 ITM
+[1][5]: E0041000 CID B105900D PID 004BBD22 DEVARCH 47754A13 DEVTYPE 13 ETM
+[1][6]: E0003000 CID B105900D PID 000BBD22 DEVARCH 47700A06 DEVTYPE 16 ???
+[1][7]: E0042000 CID B105900D PID 000BBD22 DEVARCH 47701A14 DEVTYPE 14 CSS600-CTI
+[0][1]: E0040000 CID B105900D PID 000BBD22 DEVARCH 00000000 DEVTYPE 11 TPIU
+I-Cache L1: 32 KB, 512 Sets, 32 Bytes/Line, 2-Way
+D-Cache L1: 32 KB, 256 Sets, 32 Bytes/Line, 4-Way
+Memory zones:
+  Zone: "Default" Description: Default access mode
+Cortex-M55 identified.
+J-Link>r
+Reset delay: 0 ms
+ResetTarget() start
+ AP510L.JLinkScript ResetTarget()
+ Ambiq Apollo5 identified. Bootldr = 0xA4000005
+ Secure device. Bootloader needs to run which will then halt when finish.
+ CPU halted after reset. Num Tries = 0x00000001
+ ResetTarget 0.
+ResetTarget() end - Took 459ms
+Device specific reset executed.
+J-Link>g
+Memory map 'after startup completion point' is active
+J-Link>q
+
+Script processing completed.
+

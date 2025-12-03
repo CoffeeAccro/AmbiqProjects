@@ -1,0 +1,58 @@
+# Folder with test binaries
+binaries_dir: "./bins"
+
+# Where results & logs go
+output_dir: "./results"
+
+# J-Link settings
+jlink:
+  # Absolute path optional; if omitted the script will try 'JLink.exe' or 'JLinkExe' from PATH
+  exe_path: "C:/Program Files/SEGGER/JLink_V852/JLink.exe"
+  device: "AP510L"        # Segger device name
+  interface: "SWD"          # SWD or JTAG
+  speed_khz: 1000
+  # If you have multiple emulators, set the USB serial number. Otherwise leave blank.
+  serial_number: ""         # e.g. "580011111"
+  load_address: "0x410000" # Flash base for your .bin (adjust for your MCU)
+
+# UART settings (optional; leave port empty to skip)
+uart:
+  port: "COM34"              # e.g. "COM7" on Windows or "/dev/ttyUSB0" on Linux
+  baudrate: 115200
+  timeout_s: 0.2
+
+# Joulescope capture
+joulescope:
+  # Capture duration after GO/reset (seconds). Keep under stream buffer if using contiguous capture.
+  duration_s: 5.0
+
+# Optional: stop the run if flash fails
+abort_on_flash_fail: true
+
+# New timing/end-of-test controls
+timing:
+  start_delay_s: 5.0        # wait after GO before sampling power
+  js_window_s: 0.5          # 3 s average window to capture CoreMark execution
+  uart_end_timeout_s: 30.0 # safety cap; increase if needed
+
+behavior:
+  require_uart_match: false  # do not proceed to next test until CM/MHz matches
+  on_uart_timeout: "continue"  # "abort" (stop suite) or "continue" (log fail, move on)
+
+# UART patterns for low-power mode detection
+uart_start_patterns:
+  - "Deepsleep Shipmode Example"
+  - "Low power mode"
+  - "Sleep mode"
+  - "Deep sleep"
+  - "Deepsleep"
+  - "Power down"
+  - "Entering low power"
+  - "System entering sleep"
+  - "Deepersleep Example"
+  
+
+# Legacy patterns for CoreMark tests (if needed)
+uart_start_pattern: "Ambiq Micro Coremark running"
+uart_end_pattern: "CM/MHz\\s*=\\s*([0-9]+(?:\\.[0-9]+)?)\\.?"
+
